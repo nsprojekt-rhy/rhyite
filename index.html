@@ -683,7 +683,6 @@ button.mrow:active,.mprof:active{background:var(--soft)}
 .mfoot{margin:26px 0 4px;text-align:center;color:var(--mute);font-size:13px;font-weight:600}
 .mfoot b{color:var(--ink);font-weight:700}
 .mfoot small{display:block;margin-top:4px;font-size:12px;font-weight:500;opacity:.8}
-.mepg .prevday,.prevday{display:block;width:auto;margin:10px auto 0;min-height:36px;padding:0 16px;border-radius:18px;border:1px dashed var(--line);color:var(--mute);font-size:13px;font-weight:600;background:none}
 /* recap card at the top of Me */
 .mrec{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:80px;padding:14px 14px 14px 18px;text-align:left;background:var(--card);color:var(--ink);border-radius:20px;box-shadow:0 0 0 .5px light-dark(rgb(70 45 20/.07),rgb(255 255 255/.06)),0 1px 2px light-dark(rgb(70 45 20/.04),transparent),0 6px 16px -6px light-dark(rgb(70 45 20/.08),transparent);transition:background .15s}
 .mrl{flex:1;min-width:0;display:grid;gap:3px}
@@ -730,6 +729,21 @@ button.mrow:active,.mprof:active{background:var(--soft)}
   .vizin .seg7 i.y,.vizin .tmarks i,.vizin .ring{animation:fadeIn .3s ease-out backwards!important}
   .vizin .ring .rf{animation:ringIn .6s ease-out backwards!important}
 }
+/* welcome: sign-in comes before anything else (under the toast and the panels, over everything else) */
+.welcome{position:fixed;inset:0;z-index:14;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 20px) calc(env(safe-area-inset-right) + 24px) calc(env(safe-area-inset-bottom) + 28px) calc(env(safe-area-inset-left) + 24px)}
+.welcome[hidden]{display:none}
+.wmid{flex:1;display:grid;place-content:center;justify-items:center;text-align:center;padding-bottom:40px;animation:wIn .6s cubic-bezier(.2,.8,.2,1) 2.35s backwards}
+.wlogo{width:76px;height:52px;color:var(--acc);fill:var(--acc)}
+.welcome h1{margin:18px 0 4px;font-size:32px;font-weight:800;letter-spacing:-.02em}
+.wmid p{margin:0;color:var(--mute);font-size:15px}
+.wbot{width:100%;max-width:420px;margin:0 auto;animation:wIn .6s cubic-bezier(.2,.8,.2,1) 2.47s backwards}
+.wnote{margin:0 auto 14px;max-width:290px;text-align:center;color:var(--mute);font-size:14px;line-height:1.4}
+.welcome .go{display:block;width:100%;min-height:52px;border-radius:14px}
+.welcome.now .wmid{animation-delay:0s}.welcome.now .wbot{animation-delay:.08s}
+.welcome.out{animation:fadeOut .35s ease forwards;pointer-events:none}
+@keyframes wIn{from{opacity:0;transform:translateY(12px)}}
+@keyframes fadeOut{to{opacity:0}}
+@media (prefers-reduced-motion:reduce){.wmid,.wbot{animation:fadeIn .3s ease-out backwards}}
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .mcode.bad{animation:shake .35s}
 </style>
@@ -738,8 +752,6 @@ button.mrow:active,.mprof:active{background:var(--soft)}
   <p class="mline" id="mline"></p>
   <div class="mbody" id="mbody"></div>
   <p class="mfoot"><b>Rhyite</b> · write your rhythm<small id="mver"></small></p>
-  <!-- TEMPORARY (remove before sharing): replays the first open of the day -->
-  <button type="button" id="prevday" class="prevday">Preview first open</button>
   <input type="file" id="mfile" accept=".json,application/json" hidden>
 </div>
 <!-- Ended habits: opened from You, like Recap; tap one for its days, swipe left to delete -->
@@ -784,6 +796,10 @@ button.mrow:active,.mprof:active{background:var(--soft)}
     <button type="button" class="go" id="rgapply">Show recap</button>
   </div>
 </div>
+<div class="welcome" id="welcome" hidden role="region" aria-labelledby="wt">
+  <div class="wmid"><svg class="wlogo" aria-hidden="true"><use href="#logo"/></svg><h1 id="wt">Rhyite</h1><p>write your rhythm</p></div>
+  <div class="wbot"><p class="wnote" id="wnote"></p><button type="button" class="go" id="wgo">Continue with email</button></div>
+</div>
 <div class="sheetbg" id="mebg" hidden>
   <form class="sheet" id="msheet" autocomplete="off" role="dialog" aria-modal="true" aria-labelledby="mst" novalidate></form>
 </div>
@@ -810,7 +826,105 @@ const Store={
   save(d){memory=d;try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
 };
 let data=Store.load();
-const save=()=>{Store.save(data);render()};
+
+/* ---------- cloud sync (Supabase, over plain fetch: no library) ----------
+   Paste your project's URL and publishable (anon) key here. Both are meant to be public: the
+   database's row-level security keeps each person's row private. Leave them empty for preview mode
+   (any code signs in, nothing leaves the phone). */
+const SB_URL='https://nuburqwkdxqsdvqmemzn.supabase.co';   // e.g. 'https://abcdefgh.supabase.co'
+const SB_KEY='sb_publishable_BO7whEsMgy5SZXHt4VRlcw_T6VE1Fv8';   // Project Settings → API keys → publishable (or anon) key
+const CLOUD=!!(SB_URL&&SB_KEY);
+// One row per person holds the whole document. Phones merge habit by habit: each habit carries `u`
+// (last changed, ms) and deleted ones leave a tombstone in `gone`, so ticks on two phones never overwrite each other.
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(_){return null}};
+const lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(_){}};
+let sess=null;try{sess=JSON.parse(lsGet('habits.sess'))}catch(_){}   // {at,rt,exp,uid,email}
+const saveSess=()=>lsSet('habits.sess',sess?JSON.stringify(sess):null);
+async function sb(path,{method='GET',body,auth=true,prefer,keepalive}={}){
+  const h={apikey:SB_KEY,'Content-Type':'application/json'};
+  if(auth){await fresh();h.Authorization='Bearer '+sess.at}
+  if(prefer)h.Prefer=prefer;
+  const r=await fetch(SB_URL+path,{method,headers:h,body:body&&JSON.stringify(body),keepalive});
+  const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(_){}
+  if(!r.ok){const e=new Error((j&&(j.msg||j.message||j.error_description))||r.statusText);e.status=r.status;e.code=j&&(j.error_code||j.code);throw e}
+  return j;
+}
+const keepSess=j=>{sess={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,uid:j.user.id,email:j.user.email};saveSess()};
+let refreshing=null;
+async function fresh(){
+  if(!sess)throw Object.assign(new Error('signed out'),{status:401,lost:true});
+  if(Date.now()<sess.exp-60000)return;
+  refreshing=refreshing||sb('/auth/v1/token?grant_type=refresh_token',{method:'POST',auth:false,body:{refresh_token:sess.rt}})
+    .then(keepSess).catch(e=>{if(e.status===400||e.status===401)e.lost=true;throw e}).finally(()=>{refreshing=null});
+  await refreshing;
+}
+// what changed since the last save: changed habits get a fresh `u`, removed ones a tombstone, a new order a fresh `orderU`
+let snap=new Map(),snapOrder='',lastGone={};
+const hKey=h=>{const {u,...r}=h;return JSON.stringify(r)};
+function resnap(){snap=new Map(data.habits.map(h=>[h.id,hKey(h)]));snapOrder=data.habits.map(h=>h.id).join();lastGone=data.gone||{}}
+function stamp(){
+  const now=Date.now(),g=data.gone=Object.assign({},lastGone,data.gone||{}),ids=new Set();
+  for(const h of data.habits){ids.add(h.id);if(snap.get(h.id)!==hKey(h)||g[h.id]){h.u=now;delete g[h.id]}}
+  for(const id of snap.keys())if(!ids.has(id))g[id]=now;
+  if(data.habits.map(h=>h.id).join()!==snapOrder)data.orderU=now;
+  resnap();
+}
+resnap();
+function merge(L,R){
+  const g={...(R.gone||{})};for(const [k,v] of Object.entries(L.gone||{}))g[k]=Math.max(g[k]||0,v);
+  const lm=new Map(L.habits.map(h=>[h.id,h])),rm=new Map((R.habits||[]).map(h=>[h.id,h]));
+  const pick=id=>{const a=lm.get(id),b=rm.get(id),w=!a?b:!b?a:((b.u||0)>(a.u||0)?b:a);return g[id]&&g[id]>=(w.u||0)?null:w};
+  const rFirst=(R.orderU||0)>(L.orderU||0),seen=new Set(),hs=[];
+  for(const h of rFirst?[...(R.habits||[]),...L.habits]:[...L.habits,...(R.habits||[])]){if(seen.has(h.id))continue;seen.add(h.id);const w=pick(h.id);if(w)hs.push(w)}
+  const nm=(R.nameU||0)>(L.nameU||0)?R:L;
+  return {v:1,habits:hs,gone:g,orderU:Math.max(L.orderU||0,R.orderU||0),name:nm.name||'',nameU:nm.nameU||0};
+}
+const canon=v=>JSON.stringify(v,(k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.keys(x).sort().reduce((o,k2)=>(o[k2]=x[k2],o),{}):x);
+// take in a merged document, keeping the same habit objects where they exist (an open panel may hold one)
+function adopt(m){
+  const lm=new Map(data.habits.map(h=>[h.id,h]));
+  m.habits=m.habits.map(h=>{const o=lm.get(h.id);if(!o||o===h)return h;for(const k of Object.keys(o))delete o[k];return Object.assign(o,JSON.parse(JSON.stringify(h)))});
+  data=m;Store.save(data);resnap();
+  if(me&&data.name&&me.name!==data.name){me.name=data.name;saveMe()}
+  const busyUi=document.querySelector('.item.lift,.sheetbg:not([hidden])');
+  if(busyUi)setTimeout(()=>{if(!document.querySelector('.item.lift'))render()},1500);else render();
+}
+let ver=+(lsGet('habits.dirty')||0),syncing=false,again=false,syncState='ok',lastSync=0,pushT=0;
+const dirty=()=>ver>0;
+async function sync(){
+  if(!CLOUD||!sess)return;
+  if(syncing){again=true;return}
+  syncing=true;setSync('busy');
+  try{
+    const rows=await sb('/rest/v1/user_data?select=data');
+    const remote=rows&&rows[0]&&rows[0].data;
+    const m=remote&&Array.isArray(remote.habits)?merge(data,remote):data;
+    if(canon(m)!==canon(data))adopt(m);
+    const v=ver;
+    if(!remote||v||canon(m)!==canon(remote))
+      await sb('/rest/v1/user_data?on_conflict=user_id',{method:'POST',prefer:'resolution=merge-duplicates,return=minimal',body:{user_id:sess.uid,data:wire(),updated_at:new Date().toISOString()}});
+    if(ver===v){ver=0;lsSet('habits.dirty',null)}
+    lastSync=Date.now();setSync('ok');
+  }catch(e){
+    if(e.lost){sessionLost();return}
+    setSync(navigator.onLine===false?'off':'err');
+  }finally{syncing=false;if(again&&sess){again=false;sync()}}
+}
+const wire=()=>({v:1,habits:data.habits,gone:data.gone||{},orderU:data.orderU||0,name:data.name||'',nameU:data.nameU||0});
+function setSync(s){syncState=s;const el=document.querySelector('.msy');if(el)el.textContent=syncLine()}
+function syncLine(){
+  if(!CLOUD)return 'Sync: preview, this phone only';
+  if(syncState==='busy')return 'Syncing…';
+  if(syncState==='off')return dirty()?'Offline · will sync when back online':'Offline';
+  if(syncState==='err')return dirty()?'Couldn’t sync yet · will try again':'Couldn’t reach the server';
+  return dirty()?'Waiting to sync':'Synced, up to date';
+}
+function queueSync(){clearTimeout(pushT);pushT=setTimeout(sync,1200)}
+const save=()=>{
+  stamp();Store.save(data);
+  if(CLOUD&&sess){ver++;lsSet('habits.dirty',String(ver));queueSync()}
+  render();
+};
 
 /* ---------- dates (local time, YYYY-MM-DD keys, weeks start Monday) ---------- */
 const pad=n=>String(n).padStart(2,'0');
@@ -1192,7 +1306,7 @@ let undoFn=null,undoT=null;
 // the third tab's name, used in notes that point to it
 const ME_TAB='You';
 // shown at the bottom of You (bump with CACHE in sw.js)
-const APP_VERSION='111';
+const APP_VERSION='113';
 try{document.getElementById('mver').textContent='Version '+APP_VERSION}catch(_){}
 // the note's small icon: what happened (bin, flag, tick, person, mail, alert)
 const TICON={del:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>',end:'<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',user:'<circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20c.9-3.6 3.8-5.6 7.2-5.6s6.3 2 7.2 5.6"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/>',warn:'<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/>'};
@@ -1877,12 +1991,15 @@ function recapImage(d){
    Later, swap these four methods for supabase.auth.signInWithOtp / verifyOtp / signOut and an account-delete call.
    Sign-in uses a typed email code, not a magic link: on iPhone a link opens Safari, not the Home Screen app. */
 const Auth={
-  preview:true,
+  preview:!CLOUD,
   wait:ms=>new Promise(r=>setTimeout(r,ms)),
-  async sendCode(email){await this.wait(700)},
-  async verify(email,code){await this.wait(700);if(code==='000000')throw new Error('bad code');return {email,name:''}},
-  async signOut(){await this.wait(250)},
-  async deleteAccount(){await this.wait(250)}
+  async sendCode(email){if(!CLOUD)return this.wait(700);await sb('/auth/v1/otp',{method:'POST',auth:false,body:{email,create_user:true}})},
+  async verify(email,code){
+    if(!CLOUD){await this.wait(700);if(code==='000000')throw Object.assign(new Error('bad code'),{status:403});return {email,id:email}}
+    const j=await sb('/auth/v1/verify',{method:'POST',auth:false,body:{type:'email',email,token:code}});keepSess(j);return {email:j.user.email,id:j.user.id};
+  },
+  async signOut(){if(CLOUD&&sess){try{await sb('/auth/v1/logout?scope=local',{method:'POST'})}catch(_){}}sess=null;saveSess()},
+  async deleteAccount(){if(CLOUD)await sb('/rest/v1/rpc/delete_me',{method:'POST',body:{}});sess=null;saveSess()}
 };
 const ME_KEY='habits.me';   // {email,name,since}
 let me=null;try{me=JSON.parse(localStorage.getItem(ME_KEY))}catch(_){}
@@ -1891,7 +2008,7 @@ const firstName=()=>me&&(me.name||me.email.split('@')[0]);
 // your name is optional and can be set before signing in (kept in habits.name; signing in carries it over)
 const localName=()=>{try{return localStorage.getItem('habits.name')||''}catch(_){return ''}};
 const setLocalName=v=>{try{v?localStorage.setItem('habits.name',v):localStorage.removeItem('habits.name')}catch(_){}};
-const myName=()=>(me&&me.name)||localName();
+const myName=()=>data.name||(me&&me.name)||localName();
 const okEmail=s=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s.trim());
 const lastExport=()=>{try{return +localStorage.getItem('habits.lastExport')||0}catch(_){return 0}};
 function ago(ts){
@@ -1928,7 +2045,7 @@ function renderMe(){
   const row=(act,label,sub,cls='')=>`<button type="button" class="mrow ${cls}" data-me="${act}"><span class="two"><span>${label}</span>${sub?`<small>${sub}</small>`:''}</span></button>`;
   const le=lastExport(),ne=data.habits.filter(h=>h.ended).length;
   const ended=ne?`<div class="mgroup mend"><button type="button" class="mrow" data-me="ended"><span>Ended habits</span><small>${ne} ›</small></button></div>`:'';
-  const backup=`<h2 class="mh">Your data</h2><div class="mgroup">${row('export','Export backup',le?`Last backup ${ago(le)}`:'Saves a file you can keep anywhere')}${row('import','Import backup','Replaces the habits on this phone')}</div>`;
+  const backup=`<h2 class="mh">Your data</h2><div class="mgroup">${row('export','Export backup',le?`Last backup ${ago(le)}`:'Saves a file you can keep anywhere')}${row('import','Import backup',me?'Replaces your habits':'Replaces the habits on this phone')}</div>`;
   // this month so far (or last month, on the first day before anything is due), which opens the full recap
   let rec='';
   if(n){
@@ -1948,7 +2065,7 @@ function renderMe(){
     $('#mbody').innerHTML=`<div class="mgroup msign"><button type="button" class="mprof" data-me="name" aria-label="${nm?'Edit your name':'Add your name'}"><span class="mav${nm?'':' none'}" aria-hidden="true">${nm?esc(nm.slice(0,1)):'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20c.9-3.6 3.8-5.6 7.2-5.6s6.3 2 7.2 5.6"/></svg>'}</span><span class="mwho"><b class="${nm?'':'add'}">${nm?esc(nm):'Add your name'}</b></span>${nm?'<span class="medit">Edit</span>':''}</button><button type="button" class="mrow" data-me="signin"><span class="two"><span>Sign in to sync</span><small>Your habits, safe on any phone</small></span><span class="chv" aria-hidden="true">›</span></button></div>`+rec+ended+backup;
     fillBar();return;
   }
-  $('#mbody').innerHTML=`<button type="button" class="mprof" data-me="name" aria-label="Edit your name"><span class="mav" aria-hidden="true">${esc(firstName().slice(0,1))}</span><span class="mwho"><b>${esc(firstName())}</b><small>${esc(me.email)}</small><small class="msy">${Auth.preview?'Sync: this phone only':'Synced, up to date'}</small></span><span class="medit">Edit</span></button>
+  $('#mbody').innerHTML=`<button type="button" class="mprof" data-me="name" aria-label="Edit your name"><span class="mav" aria-hidden="true">${esc(firstName().slice(0,1))}</span><span class="mwho"><b>${esc(firstName())}</b><small>${esc(me.email)}</small><small class="msy">${syncLine()}</small></span><span class="medit">Edit</span></button>
     ${rec}${ended}${backup}
     <h2 class="mh">Your account</h2><div class="mgroup">${row('signout','Sign out')}${row('delete','Delete account','','red')}</div>`;
   fillBar();
@@ -1992,11 +2109,11 @@ function drawSheet(){
     ms.innerHTML=`${head('Sign out?')}<p class="mtxt">${Auth.preview?'Your habits stay on this phone.':'Your habits are saved in your account. Sign in again to get them back.'}</p><button type="submit" class="go" id="mgo">Sign out</button>`;
   }
   if(f.step==='delete'){
-    ms.innerHTML=`${head('Delete account?')}<p class="mtxt">This removes your account and all your habits${Auth.preview?'':' from every device'}. Export a backup first if you might want them later.</p><button type="submit" class="go red" id="mgo">Delete account</button>`;
+    ms.innerHTML=`${head('Delete account?')}<p class="mtxt">This removes your account and all your habits${Auth.preview?'':' from every phone'}, for good. Export a backup first if you might want them later.</p><button type="submit" class="go red" id="mgo">Delete account</button>`;
   }
   if(f.step==='import'){
     const k=f.incoming.habits.length,when=f.incoming.exported?new Date(f.incoming.exported).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'';
-    ms.innerHTML=`${head('Replace your habits?')}<p class="mtxt">This backup has <b>${k} habit${k===1?'':'s'}</b>${when?` from ${esc(when)}`:''}. The ${data.habits.length} on this phone will be replaced.</p><button type="submit" class="go" id="mgo">Replace habits</button>`;
+    ms.innerHTML=`${head('Replace your habits?')}<p class="mtxt">This backup has <b>${k} habit${k===1?'':'s'}</b>${when?` from ${esc(when)}`:''}. Your ${data.habits.length} habit${data.habits.length===1?'':'s'} will be replaced${me&&CLOUD?' on all your phones':''}.</p><button type="submit" class="go" id="mgo">Replace habits</button>`;
   }
   if(focus){focus.focus({preventScroll:true});kb()}
 }
@@ -2005,35 +2122,64 @@ async function sendCode(){
   const email=$('#memail').value.trim().toLowerCase();if(!okEmail(email)||flow.busy)return;
   busy(true,'Sending…');
   try{await Auth.sendCode(email);flow.busy=false;step('code',{email,resendAt:Date.now()+30000})}
-  catch(_){busy(false);undoable('Couldn\'t send the code. Check your connection.',null,'warn')}
+  catch(e){busy(false);undoable(e.status===429?'Too many codes. Wait a minute, then try again.':e.status?'Couldn\'t send the code. Try again in a moment.':'Couldn\'t send the code. Check your connection.',null,'warn')}
 }
 async function verifyCode(){
   const i=$('#mcode');if(!i||i.value.length<6||flow.busy)return;
   busy(true,'Checking…');i.disabled=true;
   try{
     const u=await Auth.verify(flow.email,i.value);
-    me={email:u.email,name:u.name||localName(),since:Date.now()};saveMe();flow.busy=false;
+    // habits left on this phone by a different account never mix into this one
+    const owner=lsGet('habits.owner');
+    if(owner&&owner!==u.id){data={v:1,habits:[]};Store.save(data);resnap();ver=0;lsSet('habits.dirty',null)}
+    lsSet('habits.owner',u.id);
+    me={email:u.email,name:'',since:Date.now()};saveMe();
+    if(CLOUD){const b=$('#mgo');if(b)b.textContent='Syncing…';await sync()}
+    if(!data.name&&localName()){data.name=localName();data.nameU=Date.now();save()}
+    me.name=data.name||'';saveMe();flow.busy=false;
     if(me.name)finishSignIn();else step('name');
-  }catch(_){
-    busy(false);i.disabled=false;i.value='';$('#mgo').disabled=true;$('#merr').hidden=false;
+  }catch(e){
+    busy(false);i.disabled=false;
+    if(!e.status&&!e.lost){undoable('Couldn\'t check the code. Check your connection.',null,'warn');i.focus();return}i.value='';$('#mgo').disabled=true;$('#merr').hidden=false;
     i.classList.remove('bad');void i.offsetWidth;i.classList.add('bad');i.focus();
   }
 }
-function finishSignIn(){closeSheet();renderMe();undoable(`Signed in as ${firstName()}`,null,'user')}
+function finishSignIn(){closeSheet();gate();renderMe();render();undoable(`Signed in as ${firstName()}`,null,'user')}
+/* Sign-in comes first: habits live in your account from the first tick. The welcome screen stays until you're in. */
+const needSignIn=()=>!me||(CLOUD&&!sess);
+function gate(){
+  const w=$('#welcome'),need=needSignIn();
+  if(need){w.classList.toggle('now',performance.now()>4000);$('#wnote').textContent=me?'Sign in again to keep your habits in sync.':'Sign in with your email. Your habits stay safe on any phone.';w.classList.remove('out');w.hidden=false;return}
+  if(w.hidden)return;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){w.hidden=true;return}
+  w.classList.add('out');setTimeout(()=>{w.hidden=true;w.classList.remove('out')},380);
+}
+$('#wgo').onclick=()=>openSheet('email',{email:me?me.email:''});
+// the account was signed out elsewhere or its session ran out: keep the habits on this phone, ask to sign in again
+function sessionLost(){sess=null;saveSess();setSync('ok');gate()}
+// signing out leaves nothing behind: the habits are in your account
+function clearLocal(){
+  data={v:1,habits:[]};Store.save(data);resnap();ver=0;
+  ['dirty','owner','name','lastExport'].forEach(k=>lsSet('habits.'+k,null));
+}
 ms.addEventListener('submit',async e=>{
   e.preventDefault();const s=flow&&flow.step;
   if(s==='email')sendCode();
   if(s==='code')verifyCode();
   if(s==='name'||s==='editname'){
     const v=$('#mname').value.trim().replace(/\s+/g,' ');setLocalName(v);if(me){me.name=v;saveMe()}
+    if(v!==(data.name||'')){data.name=v;data.nameU=Date.now();save()}
     if(s==='name')finishSignIn();else{closeSheet();renderMe()}
   }
-  if(s==='signout'){busy(true,'Signing out…');await Auth.signOut();if(me.name)setLocalName(me.name);me=null;saveMe();closeSheet();renderMe();undoable('Signed out',null,'user')}
+  if(s==='signout'){
+    busy(true,'Signing out…');
+    if(CLOUD&&dirty()){await sync();if(dirty()){busy(false);undoable('Your latest changes haven\'t synced yet. Check your connection and try again.',null,'warn');return}}
+    await Auth.signOut();me=null;saveMe();if(CLOUD)clearLocal();closeMe();page='today';render();gate();
+  }
   if(s==='delete'){
-    const prevMe=me,prevData=data;
-    busy(true,'Deleting…');await Auth.deleteAccount();
-    const prevName=localName();me=null;saveMe();setLocalName('');data={v:1,habits:[]};closeSheet();save();
-    undoable('Account deleted',()=>{me=prevMe;saveMe();setLocalName(prevName);data=prevData},'del');
+    busy(true,'Deleting…');
+    try{await Auth.deleteAccount()}catch(e){busy(false);undoable('Couldn\'t delete your account. Check your connection and try again.',null,'warn');return}
+    me=null;saveMe();clearLocal();closeMe();page='today';render();gate();undoable('Account deleted',null,'del');
   }
   if(s==='import'){
     const prev=data;data={v:1,habits:flow.incoming.habits};closeSheet();save();
@@ -2110,8 +2256,12 @@ setInterval(()=>{if(!document.hidden&&newDay())rollOver()},30000);
 
 render();
 if(newDay())riseIn(2300);
-// TEMPORARY (remove before sharing): forget today's open and reload, so the opening, the card rise and the first-use hints play again
-document.getElementById('prevday').onclick=()=>{try{['day','allset','swiped','calOpen','held','peek','addTip'].forEach(k=>localStorage.removeItem('habits.'+k))}catch(_){}location.reload()};
+// sign-in first, then sync on open, when coming back, when back online, and every 30 s while changes wait
+gate();
+if(sess)sync();
+document.addEventListener('visibilitychange',()=>{if(!sess)return;if(document.hidden){if(dirty())sync()}else if(Date.now()-lastSync>5000)sync()});
+addEventListener('online',()=>{if(sess)sync()});
+setInterval(()=>{if(sess&&dirty()&&!syncing&&!document.hidden)sync()},30000);
 
 /* offline support when hosted */
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
