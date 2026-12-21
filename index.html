@@ -155,6 +155,8 @@ h1{margin:0;font-size:min(32px,8.6vw);line-height:1.1;font-weight:700;letter-spa
 .tabbar svg .k{transition:stroke .2s}
 .tabbar button[aria-pressed=true] svg .f{fill:currentColor}
 .tabbar button[aria-pressed=true] svg .k{stroke:var(--bg)}
+.tabbar svg .kf{fill:currentColor;transition:fill .2s}
+.tabbar button[aria-pressed=true] svg .kf{fill:var(--bg)}
 
 
 
@@ -645,8 +647,7 @@ body.reordering #list .item:not(.lift) .row{pointer-events:none}
 .mepg .rhead{margin-bottom:0}
 .mepg .rtitle{min-height:36px}
 @media (max-width:360px){.mepg .rtitle{min-height:0}}
-.mline{display:flex;align-items:center;min-height:40px;margin-top:10px;margin-bottom:18px;color:var(--mute);font-size:15px;font-weight:600}
-.mbody{display:grid;gap:10px}
+.mbody{display:grid;gap:10px;margin-top:18px}
 .mh{margin:16px 0 0;padding:0 2px;font-size:17px;font-weight:700}
 .mgroup,.mprof{background:var(--card);border-radius:20px;box-shadow:0 0 0 .5px light-dark(rgb(70 45 20/.07),rgb(255 255 255/.06)),0 1px 2px light-dark(rgb(70 45 20/.04),transparent),0 6px 16px -6px light-dark(rgb(70 45 20/.08),transparent)}
 .mgroup{overflow:hidden}
@@ -659,16 +660,16 @@ button.mrow:active,.mprof:active{background:var(--soft)}
 .mrow .two small{font-size:13px}
 .mrow.red{color:var(--red)}
 .mprof{display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;text-align:left;transition:background .15s}
-.mav{flex:none;width:52px;height:52px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:22px;font-weight:700;text-transform:uppercase}
+.mav{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:22px;font-weight:700;text-transform:uppercase}
 .mwho{flex:1;display:grid;gap:2px}
 .mwho b,.mwho small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mwho b{font-size:19px;letter-spacing:-.01em}
 .mwho small{color:var(--mute);font-size:15px}
-.mwho .msy{font-size:13px}
+.mwho .msy{font-size:13px;white-space:normal;line-height:1.3}
 /* signed out: the profile and the sign-in row share one card */
 .msign .mprof{box-shadow:none;border-radius:0;background:none}
 .msign .mprof+.mrow{border-top:1px solid var(--line)}
-.mav.none{color:var(--mute)}.mav.none svg{width:26px;height:26px}
+.mav.none{background:var(--soft);color:var(--mute)}.mav.none svg{width:26px;height:26px}
 .mwho b.add{color:var(--mute);font-weight:600;font-size:17px}
 .medit{flex:none;color:var(--mute);font-size:15px;font-weight:600}
 /* sign-in panel bits */
@@ -680,9 +681,31 @@ button.mrow:active,.mprof:active{background:var(--soft)}
 .mlinks button{min-height:40px;font-size:15px;font-weight:600}
 .mlinks button:disabled{color:var(--mute)}
 .go.red{background:var(--red);color:#fff}
-.mfoot{margin:26px 0 4px;text-align:center;color:var(--mute);font-size:13px;font-weight:600}
+.mfoot{margin:30px 0 4px;text-align:center;color:var(--mute);font-size:13px;font-weight:600}
 .mfoot b{color:var(--ink);font-weight:700}
 .mfoot small{display:block;margin-top:4px;font-size:12px;font-weight:500;opacity:.8}
+/* You, made of three calm pieces: you (with your numbers), your progress, your account */
+.mhero .mprof{box-shadow:none;border-radius:0;background:none;padding:18px 16px 16px 18px}
+.mhero .mprof:active{background:var(--soft)}
+.mpill{flex:none;align-self:center;padding:6px 13px;border-radius:999px;background:light-dark(#f1ebe4,#3a3531);color:var(--ink);font-size:14px;font-weight:600}
+.mstats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.mstats span{display:grid;justify-items:center;align-content:center;gap:2px;min-width:0;padding:12px 6px 13px}
+.mstats span+span{border-left:1px solid var(--line)}
+.mstats b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:19px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.mstats small{color:var(--mute);font-size:12px;font-weight:600}
+@media (max-width:360px){.mstats b{font-size:16px}.mhero .mpill{display:none}}
+.msign .mstats+.mrow{border-top:1px solid var(--line)}
+.mprog .mrec{border-radius:0;box-shadow:none}
+.mprog .mrec+.mrow{border-top:1px solid var(--line)}
+.irow{position:relative;justify-content:flex-start;gap:14px;padding:9px 16px}
+.irow+.irow{border-top:0}
+.irow+.irow::before{content:"";position:absolute;top:0;left:62px;right:0;border-top:1px solid var(--line)}
+.irow .ml{flex:1;min-width:0}
+.mic{flex:none;width:32px;height:32px;border-radius:10px;background:var(--soft);color:var(--ink);display:grid;place-items:center}
+.mic svg{width:18px;height:18px}
+.irow.red .mic{background:color-mix(in srgb,var(--red) 11%,transparent);color:var(--red)}
+.irow .chv{margin-left:-6px}
+.flogo{display:block;width:28px;height:19px;margin:0 auto 8px;color:var(--acc);fill:var(--acc);opacity:.5}
 /* recap card at the top of Me */
 .mrec{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:80px;padding:14px 14px 14px 18px;text-align:left;background:var(--card);color:var(--ink);border-radius:20px;box-shadow:0 0 0 .5px light-dark(rgb(70 45 20/.07),rgb(255 255 255/.06)),0 1px 2px light-dark(rgb(70 45 20/.04),transparent),0 6px 16px -6px light-dark(rgb(70 45 20/.08),transparent);transition:background .15s}
 .mrl{flex:1;min-width:0;display:grid;gap:3px}
@@ -708,7 +731,6 @@ button.mrow:active,.mprof:active{background:var(--soft)}
 /* recap now opens from Me, with a way back */
 .recap{z-index:11}
 .endpg{z-index:11}
-.mend{margin-top:10px}
 .elist{margin-top:18px}
 .cal.ro .d{pointer-events:none}
 .etal{flex:none;margin-right:12px;color:var(--mute);font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
@@ -749,10 +771,8 @@ button.mrow:active,.mprof:active{background:var(--soft)}
 </style>
 <div class="mepg" id="me" hidden role="region" aria-label="You">
   <div class="rhead"><div class="over"><svg class="mark" aria-hidden="true"><use href="#logo"/></svg><span id="mdate"></span></div><div class="rtitle"><h1>You</h1></div></div>
-  <p class="mline" id="mline"></p>
   <div class="mbody" id="mbody"></div>
-  <p class="mfoot"><b>Rhyite</b> · write your rhythm<small id="mver"></small></p>
-  <input type="file" id="mfile" accept=".json,application/json" hidden>
+  <p class="mfoot"><svg class="flogo" aria-hidden="true"><use href="#logo"/></svg><b>Rhyite</b> · write your rhythm<small id="mver"></small></p>
 </div>
 <!-- Ended habits: opened from You, like Recap; tap one for its days, swipe left to delete -->
 <div class="mepg endpg" id="endpg" hidden role="region" aria-label="Ended habits">
@@ -805,9 +825,9 @@ button.mrow:active,.mprof:active{background:var(--soft)}
 </div>
 <div class="toast" id="toast" role="status" hidden><svg class="tic" id="ticon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span id="tmsg"></span><button type="button" id="tundo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Undo</button></div>
 <nav class="tabbar" aria-label="Main"><div>
-  <button type="button" data-page="today" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="f" cx="12" cy="12" r="9"/><path class="k" d="M8 12.5l2.7 2.7L16.2 9.5"/></svg>Today</button>
-  <button type="button" data-page="all" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10"/><g stroke-width="1.6"><rect class="f" x="3" y="4" width="4" height="4" rx="1.2"/><rect class="f" x="3" y="10" width="4" height="4" rx="1.2"/><rect class="f" x="3" y="16" width="4" height="4" rx="1.2"/></g></svg>Habits</button>
-  <button type="button" id="meopen" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle class="f" cx="12" cy="8.5" r="3.8"/><path class="f" stroke-linejoin="round" d="M4.8 20c.9-3.6 3.8-5.6 7.2-5.6s6.3 2 7.2 5.6z"/></svg>You</button>
+  <button type="button" data-page="today" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="f" x="3.4" y="3.4" width="17.2" height="17.2" rx="5.6"/><path class="k" d="M8.2 12.3l2.65 2.65L15.9 9.6"/></svg>Today</button>
+  <button type="button" data-page="all" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="f" x="3.7" y="3.7" width="6.9" height="6.9" rx="2.4"/><rect class="f" x="13.4" y="3.7" width="6.9" height="6.9" rx="2.4"/><rect class="f" x="3.7" y="13.4" width="6.9" height="6.9" rx="2.4"/><rect class="f" x="13.4" y="13.4" width="6.9" height="6.9" rx="2.4"/></svg>Habits</button>
+  <button type="button" id="meopen" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="f" cx="12" cy="12" r="9"/><circle class="k" cx="12" cy="10" r="3"/><path class="k" d="M6.6 18.1c1.25-2.15 3.2-3.25 5.4-3.25s4.15 1.1 5.4 3.25"/></svg>You</button>
 </div></nav>
 
 <script>
@@ -913,7 +933,7 @@ async function sync(){
 const wire=()=>({v:1,habits:data.habits,gone:data.gone||{},orderU:data.orderU||0,name:data.name||'',nameU:data.nameU||0});
 function setSync(s){syncState=s;const el=document.querySelector('.msy');if(el)el.textContent=syncLine()}
 function syncLine(){
-  if(!CLOUD)return 'Sync: preview, this phone only';
+  if(!CLOUD)return 'Preview · this phone only';
   if(syncState==='busy')return 'Syncing…';
   if(syncState==='off')return dirty()?'Offline · will sync when back online':'Offline';
   if(syncState==='err')return dirty()?'Couldn’t sync yet · will try again':'Couldn’t reach the server';
@@ -1306,7 +1326,7 @@ let undoFn=null,undoT=null;
 // the third tab's name, used in notes that point to it
 const ME_TAB='You';
 // shown at the bottom of You (bump with CACHE in sw.js)
-const APP_VERSION='113';
+const APP_VERSION='114';
 try{document.getElementById('mver').textContent='Version '+APP_VERSION}catch(_){}
 // the note's small icon: what happened (bin, flag, tick, person, mail, alert)
 const TICON={del:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>',end:'<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',user:'<circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20c.9-3.6 3.8-5.6 7.2-5.6s6.3 2 7.2 5.6"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/>',warn:'<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/>'};
@@ -2010,7 +2030,6 @@ const localName=()=>{try{return localStorage.getItem('habits.name')||''}catch(_)
 const setLocalName=v=>{try{v?localStorage.setItem('habits.name',v):localStorage.removeItem('habits.name')}catch(_){}};
 const myName=()=>data.name||(me&&me.name)||localName();
 const okEmail=s=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s.trim());
-const lastExport=()=>{try{return +localStorage.getItem('habits.lastExport')||0}catch(_){return 0}};
 function ago(ts){
   if(!ts)return '';
   const d=Math.round((today()-new Date(new Date(ts).toDateString()))/864e5);
@@ -2037,15 +2056,16 @@ function renderEndPg(){
 function openEnded(){swipedId=null;renderEndPg();$('#endpg').scrollTop=0;$('#endpg').hidden=false}
 function closeEnded(){$('#endpg').hidden=true;swipedId=null}
 $('#eback').onclick=closeEnded;
+// one row in a You group: a small icon tile, the label, then an optional count and chevron
+const MIC={out:'<path d="M14 4.5H7.5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2H14"/><path d="M10.5 12H20M16.8 8.6L20.2 12l-3.4 3.4"/>'};
+const irow=(act,label,icon,{cls='',count='',chev=false}={})=>`<button type="button" class="mrow irow ${cls}" data-me="${act}"><span class="mic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${icon}</svg></span><span class="ml">${label}</span>${count!==''?`<small>${count}</small>`:''}${chev?'<span class="chv" aria-hidden="true">›</span>':''}</button>`;
 function renderMe(){
   $('#mdate').textContent=today().toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'});
-  const n=data.habits.length,checks=data.habits.reduce((a,h)=>a+h.done.length,0);
+  const n=data.habits.length,checks=data.habits.reduce((a,h)=>a+h.done.length,0),act=data.habits.filter(h=>!h.ended).length;
   const since=n?data.habits.reduce((a,h)=>{const s=info(h).since;return s<a?s:a},'9999-12-31'):null;
-  $('#mline').textContent=n?`Since ${parseKey(since).toLocaleDateString(undefined,{month:'long',year:'numeric'})} · ${checks.toLocaleString()} check-in${checks===1?'':'s'}`:'No habits yet';
-  const row=(act,label,sub,cls='')=>`<button type="button" class="mrow ${cls}" data-me="${act}"><span class="two"><span>${label}</span>${sub?`<small>${sub}</small>`:''}</span></button>`;
-  const le=lastExport(),ne=data.habits.filter(h=>h.ended).length;
-  const ended=ne?`<div class="mgroup mend"><button type="button" class="mrow" data-me="ended"><span>Ended habits</span><small>${ne} ›</small></button></div>`:'';
-  const backup=`<h2 class="mh">Your data</h2><div class="mgroup">${row('export','Export backup',le?`Last backup ${ago(le)}`:'Saves a file you can keep anywhere')}${row('import','Import backup',me?'Replaces your habits':'Replaces the habits on this phone')}</div>`;
+  const ne=n-act;
+  // your numbers, under your name: check-ins, habits, and the month you started
+  const nums=n?`<div class="mstats"><span><b>${checks.toLocaleString()}</b><small>${checks===1?'Check-in':'Check-ins'}</small></span><span><b>${act}</b><small>${act===1?'Habit':'Habits'}</small></span><span><b>${parseKey(since).toLocaleDateString(undefined,{month:'short',year:'numeric'})}</b><small>Started</small></span></div>`:'';
   // this month so far (or last month, on the first day before anything is due), which opens the full recap
   let rec='';
   if(n){
@@ -2056,25 +2076,24 @@ function renderMe(){
     // six of the logo's squares (three filled, like the logo) pop in and fill one by one, then drift very slowly
     const SQ=[[22,16,40,1,0,13,-6,5,-6,3],[80,12,22,0,90,11,5,-4,8,-2],[70,50,30,1,180,15,-4,-6,4,-5],[18,70,24,0,270,12,6,4,-3,6],[122,32,16,1,360,14,-5,5,10,2],[124,76,20,0,450,10,4,-5,-8,3]];
     const fl=`<span class="mfl" aria-hidden="true">${SQ.map(([r,t,z,f,d,du,dx,dy,r0,r1])=>`<b style="right:${r}px;top:${t}px;width:${z}px;height:${z}px;--t:${du}s;--dx:${dx}px;--dy:${dy}px;--r0:${r0}deg;--r1:${r1}deg"><i class="${f?'f':''}" style="--d:${d}ms"></i></b>`).join('')}</span>`;
-    rec=`<h2 class="mh">Your progress</h2><button type="button" class="mrec" data-me="recap" aria-label="Open your recap">${fl}<span class="mrl"><span class="mrt">Your recap</span><small>${S.possible?esc(lbl):'Fills in as the days go by'}</small></span><span class="mro">Open ›</span></button>`;
+    rec=`<button type="button" class="mrec" data-me="recap" aria-label="Open your recap">${fl}<span class="mrl"><span class="mrt">Your recap</span><small>${S.possible?esc(lbl):'Fills in as the days go by'}</small></span><span class="mro">Open ›</span></button>`;
   }
-  const fillBar=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{const i=$('#mbody .mrec .pbar2 i');if(i)i.style.width=i.dataset.w+'%'}));
+  const progress=(rec||ne)?`<h2 class="mh">Your progress</h2><div class="mgroup mprog">${rec}${ne?irow('ended','Ended habits',TICON.end,{count:ne,chev:true}):''}</div>`:'';
   if(!me){
-    // signed out: one slim row at the top (sign-in is optional; the full panel opens from it)
+    // preview mode only: signed out, the name and a sign-in row share the top card
     const nm=localName();
-    $('#mbody').innerHTML=`<div class="mgroup msign"><button type="button" class="mprof" data-me="name" aria-label="${nm?'Edit your name':'Add your name'}"><span class="mav${nm?'':' none'}" aria-hidden="true">${nm?esc(nm.slice(0,1)):'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20c.9-3.6 3.8-5.6 7.2-5.6s6.3 2 7.2 5.6"/></svg>'}</span><span class="mwho"><b class="${nm?'':'add'}">${nm?esc(nm):'Add your name'}</b></span>${nm?'<span class="medit">Edit</span>':''}</button><button type="button" class="mrow" data-me="signin"><span class="two"><span>Sign in to sync</span><small>Your habits, safe on any phone</small></span><span class="chv" aria-hidden="true">›</span></button></div>`+rec+ended+backup;
-    fillBar();return;
+    $('#mbody').innerHTML=`<div class="mgroup mhero msign"><button type="button" class="mprof" data-me="name" aria-label="${nm?'Edit your name':'Add your name'}"><span class="mav${nm?'':' none'}" aria-hidden="true">${nm?esc(nm.slice(0,1)):'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20c.9-3.6 3.8-5.6 7.2-5.6s6.3 2 7.2 5.6"/></svg>'}</span><span class="mwho"><b class="${nm?'':'add'}">${nm?esc(nm):'Add your name'}</b></span>${nm?'<span class="mpill">Edit</span>':''}</button>${nums}<button type="button" class="mrow" data-me="signin"><span class="two"><span>Sign in to sync</span><small>Your habits, safe on any phone</small></span><span class="chv" aria-hidden="true">›</span></button></div>`+progress;
+    return;
   }
-  $('#mbody').innerHTML=`<button type="button" class="mprof" data-me="name" aria-label="Edit your name"><span class="mav" aria-hidden="true">${esc(firstName().slice(0,1))}</span><span class="mwho"><b>${esc(firstName())}</b><small>${esc(me.email)}</small><small class="msy">${syncLine()}</small></span><span class="medit">Edit</span></button>
-    ${rec}${ended}${backup}
-    <h2 class="mh">Your account</h2><div class="mgroup">${row('signout','Sign out')}${row('delete','Delete account','','red')}</div>`;
-  fillBar();
+  $('#mbody').innerHTML=`<div class="mgroup mhero"><button type="button" class="mprof" data-me="name" aria-label="Edit your name"><span class="mav" aria-hidden="true">${esc(firstName().slice(0,1))}</span><span class="mwho"><b>${esc(firstName())}</b><small>${esc(me.email)}</small><small class="msy">${syncLine()}</small></span><span class="mpill">Edit</span></button>${nums}</div>
+    ${progress}
+    <h2 class="mh">Your account</h2><div class="mgroup">${irow('signout','Sign out',MIC.out)}${irow('delete','Delete account',TICON.del,{cls:'red'})}</div>`;
 }
 let meMonth=null;
 function openMe(){
   renderMe();$('#me').scrollTop=0;
   $('#me').hidden=false;document.body.style.overflow='hidden';
-  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)[$('#mline'),...$('#mbody').children,$('.mfoot')].slice(0,14).forEach((el,i)=>el.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:520,delay:60+i*55,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}));
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)[...$('#mbody').children,$('.mfoot')].slice(0,14).forEach((el,i)=>el.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:520,delay:60+i*55,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}));
   document.querySelectorAll('.tabbar button').forEach(b=>b.setAttribute('aria-pressed',b.id==='meopen'));
 }
 function closeMe(){closeEnded();$('#me').hidden=true;document.body.style.overflow='';closeSheet()}
@@ -2109,11 +2128,7 @@ function drawSheet(){
     ms.innerHTML=`${head('Sign out?')}<p class="mtxt">${Auth.preview?'Your habits stay on this phone.':'Your habits are saved in your account. Sign in again to get them back.'}</p><button type="submit" class="go" id="mgo">Sign out</button>`;
   }
   if(f.step==='delete'){
-    ms.innerHTML=`${head('Delete account?')}<p class="mtxt">This removes your account and all your habits${Auth.preview?'':' from every phone'}, for good. Export a backup first if you might want them later.</p><button type="submit" class="go red" id="mgo">Delete account</button>`;
-  }
-  if(f.step==='import'){
-    const k=f.incoming.habits.length,when=f.incoming.exported?new Date(f.incoming.exported).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'';
-    ms.innerHTML=`${head('Replace your habits?')}<p class="mtxt">This backup has <b>${k} habit${k===1?'':'s'}</b>${when?` from ${esc(when)}`:''}. Your ${data.habits.length} habit${data.habits.length===1?'':'s'} will be replaced${me&&CLOUD?' on all your phones':''}.</p><button type="submit" class="go" id="mgo">Replace habits</button>`;
+    ms.innerHTML=`${head('Delete account?')}<p class="mtxt">This removes your account and all your habits${Auth.preview?'':' from every phone'}, for good. This can't be undone.</p><button type="submit" class="go red" id="mgo">Delete account</button>`;
   }
   if(focus){focus.focus({preventScroll:true});kb()}
 }
@@ -2181,10 +2196,6 @@ ms.addEventListener('submit',async e=>{
     try{await Auth.deleteAccount()}catch(e){busy(false);undoable('Couldn\'t delete your account. Check your connection and try again.',null,'warn');return}
     me=null;saveMe();clearLocal();closeMe();page='today';render();gate();undoable('Account deleted',null,'del');
   }
-  if(s==='import'){
-    const prev=data;data={v:1,habits:flow.incoming.habits};closeSheet();save();
-    undoable('Backup imported',()=>{data=prev},'ok');
-  }
 });
 ms.addEventListener('click',async e=>{
   const x=e.target.closest('[data-x]');if(!x||!flow)return;
@@ -2207,34 +2218,8 @@ $('#mbody').addEventListener('click',e=>{
   if(a==='name')openSheet('editname');
   if(a==='signout')openSheet('signout');
   if(a==='delete')openSheet('delete');
-  if(a==='export')exportBackup();
-  if(a==='import'){$('#mfile').value='';$('#mfile').click()}
 });
 
-/* backup: a plain JSON file. On iPhone this opens the share sheet, so it can go to Files, iCloud Drive, AirDrop or Mail. */
-async function exportBackup(){
-  const name=`rhyite-backup-${key(today())}.json`;
-  const json=JSON.stringify({app:'rhyite',exported:new Date().toISOString(),...data});
-  const file=new File([json],name,{type:'application/json'});
-  const embedded=(()=>{try{return window.top!==window}catch(_){return true}})();
-  let shared=false;
-  if(!embedded&&navigator.canShare&&navigator.canShare({files:[file]})){
-    try{await navigator.share({files:[file]});shared=true}
-    catch(err){if(err&&err.name==='AbortError')return}
-  }
-  if(!shared){const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
-  try{localStorage.setItem('habits.lastExport',String(Date.now()))}catch(_){}
-  renderMe();undoable('Backup exported',null,'ok');
-}
-const validHabit=h=>h&&typeof h.id==='string'&&typeof h.name==='string'&&['daily','days','weekly'].includes(h.freq)&&/^\d{4}-\d\d-\d\d$/.test(h.created)&&Array.isArray(h.done);
-$('#mfile').addEventListener('change',async()=>{
-  const f=$('#mfile').files[0];if(!f)return;
-  let incoming=null;
-  try{const d=JSON.parse(await f.text());if(d&&Array.isArray(d.habits)&&d.habits.every(validHabit))incoming=d}catch(_){}
-  if(!incoming){undoable('That file isn\'t a habits backup',null,'warn');return}
-  if(!data.habits.length){const prev=data;data={v:1,habits:incoming.habits};save();undoable('Backup imported',()=>{data=prev},'ok');return}
-  openSheet('import',{incoming});
-});
 
 setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove()},2700);
 // the day's first look: Today's sections and cards rise in one after another, once a day (after the opening, or straight
