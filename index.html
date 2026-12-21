@@ -1,0 +1,2121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rhyite</title>
+<meta name="claude:search" content="Rhyite (write your rhythm) is a minimal habit tracker app. Add daily or weekly habits, tap a circle to mark them done and see streaks on one screen; tap a habit to open its month calendar and fix past days, with per-habit completion and tap-to-edit past days. A Wrapped-style recap of swipeable cards sums up any month, year or custom dates, with a progress bar for every habit. Habits can be ended or deleted, and a You tab holds this month's progress, the recap, sign-in by email code and backup export/import. Warm cream phone layout with an orange accent, installable to a home screen.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Rhyite">
+<meta name="theme-color" content="#fbf6f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- launch screens: the app's own background, so opening from the Home Screen has no blank flash (light and dark) -->
+<link rel="apple-touch-startup-image" href="splash/launch-1320x2868-light.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)">
+<link rel="apple-touch-startup-image" href="splash/launch-1206x2622-light.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)">
+<link rel="apple-touch-startup-image" href="splash/launch-1260x2736-light.png" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)">
+<link rel="apple-touch-startup-image" href="splash/launch-1290x2796-light.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)">
+<link rel="apple-touch-startup-image" href="splash/launch-1179x2556-light.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)">
+<link rel="apple-touch-startup-image" href="splash/launch-1284x2778-light.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)">
+<link rel="apple-touch-startup-image" href="splash/launch-1170x2532-light.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)">
+<link rel="apple-touch-startup-image" href="splash/launch-1125x2436-light.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)">
+<link rel="apple-touch-startup-image" href="splash/launch-1242x2688-light.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)">
+<link rel="apple-touch-startup-image" href="splash/launch-828x1792-light.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: light)">
+<link rel="apple-touch-startup-image" href="splash/launch-750x1334-light.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: light)">
+<link rel="apple-touch-startup-image" href="splash/launch-640x1136-light.png" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: light)">
+<link rel="apple-touch-startup-image" href="splash/launch-1320x2868-dark.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="splash/launch-1206x2622-dark.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="splash/launch-1260x2736-dark.png" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="splash/launch-1290x2796-dark.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="splash/launch-1179x2556-dark.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="splash/launch-1284x2778-dark.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="splash/launch-1170x2532-dark.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="splash/launch-1125x2436-dark.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="splash/launch-1242x2688-dark.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="splash/launch-828x1792-dark.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="splash/launch-750x1334-dark.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="splash/launch-640x1136-dark.png" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:light-dark(#fbf6f0,#12110f);--card:light-dark(#fff,#1d1a18);--ink:light-dark(#241e19,#f3efea);--mute:light-dark(#9a8f85,#968d85);--line:light-dark(#ece3d9,#2c2825);--soft:light-dark(#f3ece4,#221f1c);--acc:#ff5a1f;--accsoft:light-dark(#ffe8dc,#3a1d12);--red:light-dark(#d92d20,#ff6b5e);--grn:light-dark(#15803d,#4ade80)}
+
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.app{max-width:560px;margin:0 auto;padding:0 calc(env(safe-area-inset-right) + 20px) calc(env(safe-area-inset-bottom) + 100px) calc(env(safe-area-inset-left) + 20px)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+button:disabled{cursor:default}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-property:opacity,color,background-color,box-shadow,width!important}}
+</style>
+</head>
+<body>
+<style>
+#splash{position:fixed;inset:0;z-index:30;background:var(--bg);display:grid;place-items:center;animation:spOut .3s ease 2.25s forwards}
+#splash svg{width:86px;height:86px;overflow:visible}
+/* the logo and the name dip away together */
+#splash .spw{display:grid;justify-items:center;animation:dip .55s linear 1.9s forwards}
+/* the name: small, light and spaced out; it fades in quietly just after the squares appear, so it can be read before the logo dips away */
+#splash .spn{margin-top:-11px;padding-left:.24em;font-size:11px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);animation:spName .5s ease .5s backwards}
+@keyframes spName{from{opacity:0}}
+@keyframes dip{0%{transform:scale(1);opacity:1;animation-timing-function:cubic-bezier(.3,0,.3,1)}35%{transform:scale(1.06);opacity:1;animation-timing-function:cubic-bezier(.6,0,.85,.4)}100%{transform:scale(0);opacity:0}}
+@keyframes spOut{to{opacity:0;visibility:hidden}}
+#splash .p{transform-box:fill-box;transform-origin:center;animation:spPop .45s cubic-bezier(.34,1.56,.64,1) var(--d) backwards,spWave .5s cubic-bezier(.34,1.56,.64,1) calc(var(--d) + .6s)}
+@keyframes spPop{from{transform:scale(0);opacity:0}}
+/* the empty squares fill in, as if every habit got ticked, then the logo dips away */
+/* filling: the square gives a little press, and the colour grows out from its centre (like a tick) */
+#splash .lo{animation:spPop .45s cubic-bezier(.34,1.56,.64,1) var(--d) backwards,spWave .5s cubic-bezier(.34,1.56,.64,1) calc(var(--d) + .6s),press .42s cubic-bezier(.34,1.56,.64,1) var(--f)}
+@keyframes press{0%{transform:scale(1)}30%{transform:scale(.86)}70%{transform:scale(1.06)}100%{transform:scale(1)}}
+#splash .fi{transform-box:fill-box;transform-origin:center;transform:scale(0);animation:grow .42s cubic-bezier(.34,1.56,.64,1) calc(var(--f) + .06s) forwards}
+@keyframes grow{to{transform:scale(1)}}
+@keyframes spWave{0%{transform:scale(1)}40%{transform:scale(1.2)}100%{transform:scale(1)}}
+@keyframes appIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+.app{transform-origin:50% 30vh;animation:appIn .5s cubic-bezier(.34,1.4,.64,1) 2.3s backwards}
+@media (prefers-reduced-motion:reduce){#splash{display:none}.app{animation:none}}
+</style>
+<div id="splash" aria-hidden="true"><div class="spw"><svg viewBox="0 0 100 100"><rect class="p" x="21.70" y="32.20" width="14.60" height="14.60" rx="3.80" fill="none" stroke="var(--acc)" stroke-width="2.40" style="--d:0.15s"/><rect class="fi" x="42.70" y="32.20" width="14.60" height="14.60" rx="3.80" fill="var(--acc)" style="--f:1.35s"/><rect class="p lo" x="42.70" y="32.20" width="14.60" height="14.60" rx="3.80" fill="none" stroke="var(--acc)" stroke-width="2.40" style="--d:0.23s;--f:1.35s"/><rect class="fi" x="63.70" y="32.20" width="14.60" height="14.60" rx="3.80" fill="var(--acc)" style="--f:1.47s"/><rect class="p lo" x="63.70" y="32.20" width="14.60" height="14.60" rx="3.80" fill="none" stroke="var(--acc)" stroke-width="2.40" style="--d:0.31s;--f:1.47s"/><rect class="fi" x="21.70" y="53.20" width="14.60" height="14.60" rx="3.80" fill="var(--acc)" style="--f:1.59s"/><rect class="p lo" x="21.70" y="53.20" width="14.60" height="14.60" rx="3.80" fill="none" stroke="var(--acc)" stroke-width="2.40" style="--d:0.39s;--f:1.59s"/><rect class="p" x="42.70" y="53.20" width="14.60" height="14.60" rx="3.80" fill="none" stroke="var(--acc)" stroke-width="2.40" style="--d:0.47s"/><rect class="p" x="63.70" y="53.20" width="14.60" height="14.60" rx="3.80" fill="none" stroke="var(--acc)" stroke-width="2.40" style="--d:0.55s"/></svg><b class="spn">Rhyite</b></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="19 29 62 42"><rect x="21.70" y="32.20" width="14.60" height="14.60" rx="3.80" fill="none" stroke="currentColor" stroke-width="2.40"/><rect x="41.50" y="31.00" width="17.00" height="17.00" rx="5.00"/><rect x="62.50" y="31.00" width="17.00" height="17.00" rx="5.00"/><rect x="20.50" y="52.00" width="17.00" height="17.00" rx="5.00"/><rect x="42.70" y="53.20" width="14.60" height="14.60" rx="3.80" fill="none" stroke="currentColor" stroke-width="2.40"/><rect x="63.70" y="53.20" width="14.60" height="14.60" rx="3.80" fill="none" stroke="currentColor" stroke-width="2.40"/></symbol><symbol id="logoo" viewBox="19 29 62 42"><g fill="none" stroke="currentColor" stroke-width="2.40"><rect x="21.7" y="32.2" width="14.60" height="14.60" rx="3.80"/><rect x="42.7" y="32.2" width="14.60" height="14.60" rx="3.80"/><rect x="63.7" y="32.2" width="14.60" height="14.60" rx="3.80"/><rect x="21.7" y="53.2" width="14.60" height="14.60" rx="3.80"/><rect x="42.7" y="53.2" width="14.60" height="14.60" rx="3.80"/><rect x="63.7" y="53.2" width="14.60" height="14.60" rx="3.80"/></g></symbol></svg>
+<div class="app">
+
+<style>
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+/* the date and title stay pinned at the top while the rest of Today and All habits scrolls underneath */
+.app>header{position:sticky;top:0;z-index:6;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(20px);backdrop-filter:saturate(1.6) blur(20px);margin:0 -20px;padding:calc(env(safe-area-inset-top) + 20px) 20px 8px;transition:box-shadow .2s}
+.app>header.stuck{box-shadow:0 .5px 0 var(--line)}
+/* All habits: the control line (mini calendar, "Showed up", Week | Month) stays pinned under the title too.
+   Same total height as before (10 + 40 + 18), so the list still starts at the same place on every tab. */
+.dline.time{position:sticky;top:var(--hh,96px);z-index:5;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(20px);backdrop-filter:saturate(1.6) blur(20px);margin:0 -20px 10px;padding:10px 20px 8px;min-height:58px;transition:box-shadow .2s}
+.dline.time.stuck{box-shadow:0 .5px 0 var(--line)}
+header .addmini{width:40px;height:40px;background:none;color:var(--ink);font-size:32px;font-weight:300;margin-right:-8px}
+h1{margin:0;font-size:min(32px,8.6vw);line-height:1.1;font-weight:700;letter-spacing:-.022em;white-space:nowrap}
+.dline{display:flex;align-items:center;gap:12px;margin:10px 0 18px;min-height:40px}
+.dline[hidden]{display:none}
+/* quick fade-and-rise when switching tabs: opacity and transform only, so it stays cheap */
+@keyframes pgIn{from{opacity:0;transform:translateY(8px)}}
+.pg-in>:is(header,.dline,section){animation:pgIn .24s cubic-bezier(.2,.8,.2,1) backwards}
+.pg-in>section{animation-delay:.04s}
+@keyframes rIn{from{opacity:0}}
+.recap:not([hidden]){animation:rIn .2s ease-out}
+.over{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:15px;font-weight:600;letter-spacing:.01em;margin-bottom:4px}
+.dline.time .ptxt{display:grid;line-height:1.2}
+.su{font-size:12px;font-weight:600;color:var(--mute)}
+/* small phones: a little tighter, so "Showed up / 10 of 15" keeps to two lines */
+@media (max-width:360px){.sd{display:none}.dline.time{gap:8px}.tmarks.week{grid-template-columns:repeat(7,7px);gap:2px}.dline.time .pseg button{padding:0 10px}.dline.time .ptxt>*{white-space:nowrap}}
+.pbar2{flex:1;height:8px;border-radius:4px;background:color-mix(in srgb,var(--ink) 8%,transparent);overflow:hidden}
+.pbar2 i{display:block;height:100%;width:0;border-radius:4px;background:var(--acc);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.tmarks{display:none;flex:none;gap:3px}
+.dline.time .pbar2{display:none}.dline.time .tmarks{display:grid}
+/* Today: one small square per habit due today, filling orange as you tick; "Today" over "1 of 3" */
+.dline.today .pbar2{display:none}
+.dline.today .tmarks{display:flex;flex-wrap:wrap;gap:4px;max-width:60%}
+.tmarks.today i{width:10px;height:10px;border-radius:3px;box-shadow:inset 0 0 0 1.5px light-dark(#d9cdbf,#4a433e);transition:background .25s,box-shadow .25s}
+.tmarks.today.many i{width:7px;height:7px;border-radius:2px}
+/* filled squares: a soft orange, quieter than the ticks */
+.tmarks.today i.d{background:var(--acc-soft);box-shadow:none}
+.tmarks.today i.pop{animation:segIn .4s cubic-bezier(.34,1.56,.64,1)}
+/* all done: the squares pop in a wave, together with the logo at the top left */
+.tmarks.today.cheer i{animation:cheer .5s cubic-bezier(.34,1.56,.64,1) backwards;animation-delay:calc(var(--i) * 60ms)}
+.tmarks.today{position:relative}
+.wkr .tmarks.today{display:flex;flex-wrap:wrap;gap:3px}
+/* finishing a set: after the wave, a soft glint of light sweeps across the squares once */
+.tmarks.today.cheer i{position:relative;overflow:hidden}
+.tmarks.today.cheer i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,rgb(255 255 255/.85) 50%,transparent 80%);transform:translateX(-120%);animation:shine .35s ease-out forwards;animation-delay:calc(450ms + var(--i) * 45ms)}
+@keyframes shine{to{transform:translateX(120%)}}
+/* the finished line is orange (done) and rises into place */
+:root{--acc-soft:light-dark(color-mix(in srgb,var(--acc) 55%,var(--bg)),color-mix(in srgb,var(--acc) 80%,var(--bg)))}
+.ok{color:var(--acc-soft)}
+.swap{display:inline-block;animation:swapIn .45s cubic-bezier(.2,.8,.2,1) .25s backwards}
+@keyframes swapIn{from{opacity:0;transform:translateY(6px)}}
+.tmarks.week{grid-template-columns:repeat(7,9px)}
+.tmarks.month{grid-template-columns:repeat(7,5px);gap:2px}
+.tmarks i{aspect-ratio:1;border-radius:2px;box-shadow:inset 0 0 0 1px light-dark(#d9cdbf,#4a433e)}
+.tmarks.month i{border-radius:1.5px}
+.tmarks i.g{box-shadow:none;background:light-dark(#ddd2c6,#3d3733)}
+.tmarks i.n{box-shadow:none;background:var(--ink)}
+.tmarks i.x{box-shadow:none}
+.dline.time .ptxt{flex:1}
+.ptxt{flex:none;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+
+
+.mark{width:23px;height:16px;flex:none;color:var(--acc);fill:var(--acc)}
+/* the tab bar is frosted glass like the pinned top, so cards soften as they slide under it */
+.tabbar{position:fixed;z-index:6;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(20px);backdrop-filter:saturate(1.6) blur(20px);border-top:1px solid var(--line);padding:6px env(safe-area-inset-right) calc(env(safe-area-inset-bottom) + 6px) env(safe-area-inset-left)}
+.tabbar div{max-width:560px;margin:0 auto;display:flex;justify-content:space-around}
+.tabbar button{flex:1;display:grid;justify-items:center;gap:3px;min-height:50px;padding-top:4px;font-size:11px;font-weight:600;color:var(--mute)}
+.tabbar svg{width:24px;height:24px}
+.tabbar .tlogo{width:26px;height:18px;margin:3px 0 3px;fill:currentColor;color:currentColor}
+.tabbar button[aria-pressed=true]{color:var(--ink)}
+/* the selected tab's icon fills in, as on iPhone (Habits' bullets are the logo's squares) */
+.tabbar svg .f{fill:transparent;transition:fill .2s}
+.tabbar svg .k{transition:stroke .2s}
+.tabbar button[aria-pressed=true] svg .f{fill:currentColor}
+.tabbar button[aria-pressed=true] svg .k{stroke:var(--bg)}
+
+
+
+</style>
+<header><div><div class="over"><svg class="mark" id="omark" viewBox="19 29 62 42" aria-hidden="true"><rect x="21.70" y="32.20" width="14.60" height="14.60" rx="3.80" fill="none" stroke="currentColor" stroke-width="2.40"/><rect x="41.50" y="31.00" width="17.00" height="17.00" rx="5.00"/><rect x="62.50" y="31.00" width="17.00" height="17.00" rx="5.00"/><rect x="20.50" y="52.00" width="17.00" height="17.00" rx="5.00"/><rect x="42.70" y="53.20" width="14.60" height="14.60" rx="3.80" fill="none" stroke="currentColor" stroke-width="2.40"/><rect x="63.70" y="53.20" width="14.60" height="14.60" rx="3.80" fill="none" stroke="currentColor" stroke-width="2.40"/></svg><span id="date"></span></div><h1 id="ttl">Today</h1></div><button class="addmini" id="addbtn" type="button" aria-label="New habit" aria-expanded="false">+</button></header>
+<div class="dline" id="dline"><span class="pbar2" aria-hidden="true"><i id="pfill"></i></span><span class="tmarks" id="tmarks" aria-hidden="true"></span><span class="ptxt" id="progress"></span><div class="pseg" id="pswitch" role="radiogroup" aria-label="Show progress for"><button type="button" role="radio" data-p="week">Week</button><button type="button" role="radio" data-p="month">Month</button></div></div>
+<style>
+
+.addmini{width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--acc);font-size:20px;font-weight:500;line-height:1;display:grid;place-items:center;padding-bottom:2px;transition:transform .2s,background .2s}
+.addmini{flex:none;padding:0 0 2px;font:500 21px/1 system-ui,-apple-system,sans-serif}
+</style>
+
+<section>
+<style>
+
+
+.list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.item{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 0 0 .5px light-dark(rgb(70 45 20/.07),rgb(255 255 255/.06)),0 1px 2px light-dark(rgb(70 45 20/.04),transparent),0 6px 16px -6px light-dark(rgb(70 45 20/.08),transparent)}
+.row{display:flex;align-items:center;gap:14px;padding:12px 16px}
+#list .row:not(:has(.chk)){padding:14px 18px}
+.row.done .info{opacity:.6}
+#list .row:has(.chk) .info,#wkly .row:has(.chk) .info{cursor:pointer}
+.chk{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid light-dark(#d9cdbf,#4a433e);display:grid;place-items:center;transition:background .15s,border-color .15s,transform .1s}
+.chk:active{transform:scale(.9)}
+.chk svg{width:15px;height:15px;opacity:0}
+.done .chk{background:var(--acc);border-color:var(--acc);color:#fff}
+.done .chk svg{opacity:1}
+.chk svg path{stroke-dasharray:22;stroke-dashoffset:0}
+.chk.pop svg path{animation:tickDraw .3s .14s cubic-bezier(.65,0,.35,1) backwards}
+.chk{position:relative}
+.chk svg{position:relative;z-index:1}
+.chk.pop{animation:tickPop .42s cubic-bezier(.34,1.56,.64,1),chkClear .26s steps(1,end)}
+.chk.pop::before{content:"";position:absolute;inset:-1.5px;border-radius:50%;background:var(--acc);transform:scale(0);animation:chkSpread .26s cubic-bezier(.2,.8,.2,1) forwards}
+.chk.pop::after{content:"";position:absolute;inset:-1.5px;border-radius:50%;box-shadow:0 0 0 1.5px var(--acc);opacity:0;animation:chkRing .55s ease-out .08s}
+@keyframes chkClear{from{background:transparent}}
+@keyframes chkSpread{to{transform:scale(1)}}
+@keyframes chkRing{0%{opacity:.55;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+@keyframes tickPop{0%{transform:scale(.82)}55%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes tickDraw{from{stroke-dashoffset:22}}
+.mark.cheer rect{transform-box:fill-box;transform-origin:center;animation:cheer .5s cubic-bezier(.34,1.56,.64,1) backwards}
+.mark.cheer rect:nth-child(2){animation-delay:.05s}.mark.cheer rect:nth-child(3){animation-delay:.1s}.mark.cheer rect:nth-child(4){animation-delay:.15s}.mark.cheer rect:nth-child(5){animation-delay:.2s}.mark.cheer rect:nth-child(6){animation-delay:.25s}
+@keyframes cheer{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+.info{flex:1;text-align:left;min-height:44px;display:grid;align-content:center}
+.name{font-weight:600;letter-spacing:-.008em;overflow-wrap:anywhere}
+.meta{font-size:14px;color:var(--mute)}
+.meta.tags{display:flex;align-items:center;gap:6px;margin-top:2px;font-size:14px}
+.meta.tags .dot{opacity:.6}
+.flame{display:inline-flex;align-items:center;gap:3px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}
+.flame svg{width:13px;height:13px;fill:var(--acc);margin-top:-1px}
+/* Today: the streak sits on the right of the card, a touch larger */
+.rstreak{flex:none;margin-left:auto;gap:4px;font-size:16px}
+.rstreak svg{width:18px;height:18px}
+.row.done .rstreak{opacity:.6}
+/* a streak milestone: the flame + number open into a soft orange pill ("7 days") with a warm glow that breathes out twice */
+.rstreak.mile,.row.done .rstreak.mile{opacity:1;position:relative;padding:4px 9px 4px 8px;border-radius:14px;color:var(--acc);background:color-mix(in srgb,var(--acc) 13%,transparent);animation:mileIn .5s cubic-bezier(.34,1.56,.64,1) .25s backwards}
+.rstreak.mile em{font-style:normal;font-size:12px;font-weight:600;margin-left:3px;animation:mileTx .4s ease-out .5s backwards}
+.rstreak.mile::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 45%,transparent);animation:mileGlow 1.1s ease-out .55s 2}
+.rstreak.mile svg{animation:mileFl .6s cubic-bezier(.34,1.56,.64,1) .3s}
+@keyframes mileIn{from{opacity:0;transform:scale(.6)}}
+@keyframes mileTx{from{opacity:0;transform:translateX(-4px)}}
+@keyframes mileGlow{to{box-shadow:0 0 0 10px transparent}}
+@keyframes mileFl{40%{transform:scale(1.35) rotate(-8deg)}}
+.trow{min-height:60px;padding:8px 16px}
+.trow .info{min-height:0}
+.trow .name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+
+
+.pseg{position:relative;isolation:isolate;flex:none;display:flex;padding:3px;border-radius:999px;background:light-dark(#efe7de,#2a2623)}
+/* the white thumb slides between the options, like iPhone's segmented control */
+.pseg::before{content:"";position:absolute;z-index:-1;top:3px;bottom:3px;left:0;width:var(--tw,0);transform:translateX(var(--tx,0));border-radius:999px;background:var(--card);box-shadow:0 1px 3px rgb(70 45 20/.14)}
+.pseg.ready::before{transition:transform .34s cubic-bezier(.32,.72,0,1),width .34s cubic-bezier(.32,.72,0,1)}
+@media (prefers-reduced-motion:reduce){.pseg.ready::before{transition:none}}
+.pseg[hidden]{display:none}
+.pseg button{position:relative;min-height:30px;padding:0 13px;border-radius:999px;font-size:14px;font-weight:600;color:var(--mute);transition:color .25s}
+.pseg button::after{content:"";position:absolute;inset:-8px -2px}   /* taller tap area, same look */
+.pseg button[aria-checked=true]{color:var(--ink)}
+
+
+.pw{flex:none;display:flex;align-items:center;gap:8px}
+.pw.stack{flex-direction:column;align-items:flex-end;gap:7px}
+.pw.stack>b{order:-1;width:auto}
+.pw>b{width:40px;text-align:right;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.pw>b span{font-size:15px;color:var(--mute);font-weight:600}
+
+
+
+
+
+
+
+
+
+
+.seg7{display:flex;gap:3px;width:62px}
+.seg7 i{flex:1;height:8px;border-radius:3px;background:light-dark(#f0e8df,#38332f)}
+.seg7 .y{background:var(--acc)}
+.ring{width:30px;height:30px;flex:none}
+.vizin .seg7 i.y{animation:segIn .38s cubic-bezier(.34,1.56,.64,1) backwards;animation-delay:calc(var(--r,0) * 50ms + var(--i,0) * 55ms)}
+@keyframes segIn{from{transform:scale(.2);opacity:0}}
+.vizin .ring .rf{animation:ringIn .75s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--r,0) * 50ms)}
+@keyframes ringIn{from{stroke-dasharray:0 69.1}}
+.vizin .ring{animation:ringPop .45s cubic-bezier(.34,1.56,.64,1) backwards;animation-delay:calc(var(--r,0) * 50ms)}
+@keyframes ringPop{from{transform:scale(.6) rotate(-60deg);opacity:0}}
+.ring circle{fill:none;stroke:light-dark(#f0e8df,#38332f);stroke-width:4}
+.ring .rf{stroke:var(--acc);stroke-linecap:round}
+.ring.behind .rf{stroke:color-mix(in srgb,var(--acc) 55%,var(--soft))}
+.later .pw{opacity:.6}
+@media (max-width:370px){.seg7{width:76px;gap:2px}.pw{gap:7px}.pw>b{width:40px;font-size:17px}}
+
+
+
+
+
+
+
+
+.del{flex:none;min-height:40px;padding:0 14px;border-radius:10px;background:var(--soft);color:var(--red);font-size:15px;font-weight:600}
+
+.empty{color:var(--mute);padding:28px 16px;text-align:center;background:var(--card);border-radius:20px}
+.blank{display:flex;flex-direction:column;align-items:center;text-align:center;padding:64px 24px 40px;gap:8px;border:0}
+.blank .blogo{width:46px;height:31px;color:light-dark(#cbbfb2,#5a524c);margin-bottom:12px;overflow:visible}
+.blank .blogo .f{fill:none;stroke:currentColor;stroke-width:1.5}
+.blank b{font-size:20px;color:var(--ink);letter-spacing:-.01em}
+.blank span{color:var(--mute);font-size:15px;line-height:1.4;max-width:260px}
+.blank .enew{margin-top:14px;min-height:46px;padding:0 22px;border-radius:23px;background:var(--acc);color:#fff;font-weight:700}
+
+
+
+
+.sw{position:relative;overflow:hidden}
+.swa{position:absolute;z-index:1;inset:0 0 0 auto;display:flex;align-items:center;gap:10px;padding:0 14px 0 4px;background:var(--card);transform:translateX(100%);transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+.swiped .swa{transform:none}
+/* swipe buttons: light round icons inside the card, with a tiny label; only Delete carries colour */
+.sa{display:grid;justify-items:center;gap:3px;min-width:44px;padding:0;background:none;color:var(--ink)}
+.sai{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:light-dark(#f1ebe4,#2e2925);transition:transform .15s}
+.sai svg{width:19px;height:19px}
+.sal{font-size:11px;font-weight:600;color:var(--mute);line-height:1}
+.sa:active .sai{transform:scale(.9)}
+.sa.del .sai{background:light-dark(#fde8e6,rgb(255 90 80/.16));color:var(--red)}
+.sa.del .sal{color:var(--red)}
+.sw .row{position:relative;background:var(--card);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+/* the buttons slide in over the stat; the name stays where it is and fades out softly at their edge, so nothing jumps */
+.swa::before{content:"";position:absolute;top:0;bottom:0;right:100%;width:28px;background:linear-gradient(to right,transparent,var(--card));pointer-events:none}
+@media (max-width:360px){.swa{gap:6px;padding-right:12px}}
+.sw .pw{transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .32s ease-in}
+.swiped .sw .pw{transform:translateX(-84px);opacity:0}
+.sw .row .info{padding-left:2px}
+.ended .name{color:var(--mute)}
+.wkp{margin-top:28px}
+.wkp h2{margin:0;font-size:17px;font-weight:700;color:var(--ink)}
+.sech{margin:0;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:17px;font-weight:700;color:var(--ink)}
+/* Today's header sits where the control line is on other tabs, so nothing jumps when switching */
+#dhead{margin:16px 0 12px;min-height:40px;display:flex;align-items:flex-end}
+#dhead:empty{display:none}
+#dhead .sech{flex:1}
+.sech{padding:0 14px 0 2px}
+.nd{color:var(--mute);font-weight:600}
+/* the folded "3 habits done · Show" line: a light outlined strip, deliberately unlike a habit card (no fill, no circle) */
+/* a finished section's header is its own show/hide button; the tap area reaches 10 px above and below without changing the layout */
+.sechb{flex:1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-10px 0;padding:10px 0;background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .15s}
+.sechb:active{opacity:.55}
+/* rolling numbers: the old value slides out, the new one slides in (up when it grows, down when it shrinks) */
+.roll{display:inline-grid;overflow:hidden;height:1.25em;line-height:1.25em;vertical-align:bottom}
+.roll b{grid-area:1/1;font:inherit;text-align:center}
+.roll.up b:first-child{animation:rOutU .38s cubic-bezier(.2,.8,.2,1) forwards}.roll.up b:last-child{animation:rInU .38s cubic-bezier(.2,.8,.2,1) backwards}
+.roll.dn b:first-child{animation:rOutD .38s cubic-bezier(.2,.8,.2,1) forwards}.roll.dn b:last-child{animation:rInD .38s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes rOutU{to{transform:translateY(-100%);opacity:0}}@keyframes rInU{from{transform:translateY(100%);opacity:0}}
+@keyframes rOutD{to{transform:translateY(100%);opacity:0}}@keyframes rInD{from{transform:translateY(-100%);opacity:0}}
+@media (prefers-reduced-motion:reduce){.roll b:first-child{display:none}}
+/* soft press: a card sinks very slightly under the finger and springs back (after a beat, so scrolling doesn't flicker) */
+.item{transition:transform .32s cubic-bezier(.34,1.56,.64,1)}
+.item:active{transform:scale(.98);transition:transform .16s ease-out .05s}
+.item.dragging,.item.swiped{transform:none}
+/* folded: the names line sits just under the title */
+.stt,.gtop{display:block}
+/* folded section: a card with the edges of the folded cards peeking out underneath, like a stack of notifications */
+.sech.gl,#dhead .sech.gl{position:relative;isolation:isolate;padding:0 0 10px}
+.gl .sechb{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);gap:5px;margin:0;padding:14px 16px 15px;border-radius:20px;transition:transform .32s cubic-bezier(.34,1.56,.64,1)}
+.gl .sechb::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--card);
+  box-shadow:0 0 0 .5px light-dark(rgb(70 45 20/.07),rgb(255 255 255/.06)),0 1px 2px light-dark(rgb(70 45 20/.04),transparent),0 6px 16px -6px light-dark(rgb(70 45 20/.08),transparent)}
+/* the stack: one edge 6 px below, a second, narrower one 5 px further */
+.gl .sechb::after{content:"";position:absolute;z-index:-2;left:10px;right:10px;bottom:-6px;height:24px;border-radius:0 0 18px 18px;background:light-dark(#fdfaf7,#1f1b18);
+  box-shadow:0 0 0 .5px light-dark(rgb(70 45 20/.08),rgb(255 255 255/.05)),0 5px 0 -3px light-dark(#f5eee6,#1a1714),0 5px 0 -2.5px light-dark(rgb(70 45 20/.06),rgb(255 255 255/.04))}
+.gl .sechb:active{opacity:1;transform:scale(.98);transition:transform .16s ease-out}
+.gtop{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.gnm{display:block;font-size:14px;font-weight:500;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.gin .sechb::before{animation:gIn .45s cubic-bezier(.2,.8,.2,1)}
+.gin .sechb::after{animation:stIn .5s cubic-bezier(.2,.8,.2,1) .18s backwards}
+.gin .gnm{animation:gnIn .45s cubic-bezier(.2,.8,.2,1) .14s backwards}
+@keyframes gIn{from{opacity:0;transform:scale(.98)}}
+@keyframes stIn{from{opacity:0;transform:translateY(-12px)}}
+@keyframes gnIn{from{opacity:0;transform:translateY(-4px)}}
+/* opening: the glass melts away behind the title as it glides back */
+.ghost-host{position:relative;isolation:isolate}
+.gghost{position:absolute;z-index:-1;border-radius:20px;pointer-events:none;background:var(--card);box-shadow:0 0 0 .5px light-dark(rgb(70 45 20/.07),rgb(255 255 255/.06)),0 6px 16px -6px light-dark(rgb(70 45 20/.08),transparent)}
+/* Today folded: the next section sits closer, like stacked tiles */
+#list:empty+#wkly .wkp{margin-top:8px}
+.wkp h2.gl{padding:0}
+/* all done (both sections folded): this week as seven logo squares, today's filling in, and a short line */
+.aset{margin:56px auto 0;display:grid;justify-items:center;gap:6px;text-align:center}
+.aset b{margin-top:14px;font-size:17px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.aset>span{font-size:14px;color:var(--mute)}
+.awk{display:flex;gap:8px}
+.asd{display:grid;justify-items:center;gap:6px}
+.asd i{width:18px;height:18px;border-radius:5px;box-shadow:inset 0 0 0 1.5px light-dark(#e2d7ca,#3d3733);position:relative;overflow:hidden}
+.asd i.y{background:var(--acc-soft);box-shadow:none}
+.asd i.t{background:var(--acc)}
+.asd i.f{opacity:.55}
+.asd em{font-style:normal;font-size:10px;font-weight:600;color:var(--mute)}
+.asd.now em{color:var(--ink)}
+.aset.in{animation:asIn .5s cubic-bezier(.2,.8,.2,1) calc(var(--ad,0s) + .12s) backwards}
+.aset.in .asd i{animation:spPop .42s cubic-bezier(.34,1.56,.64,1) backwards;animation-delay:calc(var(--ad,0s) + .2s + var(--i) * 50ms)}
+.aset.in .asd i.t{animation:spPop .42s cubic-bezier(.34,1.56,.64,1) backwards,tFill .4s cubic-bezier(.34,1.56,.64,1) .75s backwards;animation-delay:calc(var(--ad,0s) + .2s + var(--i) * 50ms),calc(var(--ad,0s) + .75s)}
+.aset.in .asd i.t::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,rgb(255 255 255/.85) 50%,transparent 80%);transform:translateX(-120%);animation:shine .4s ease-out calc(var(--ad,0s) + 1.15s) forwards}
+.aset.in b,.aset.in>span{animation:asIn .6s cubic-bezier(.2,.8,.2,1) backwards}
+.aset.in b{animation-delay:calc(var(--ad,0s) + 1.25s)}.aset.in>span{animation-delay:calc(var(--ad,0s) + 1.7s)}
+@keyframes asIn{from{opacity:0;transform:translateY(8px)}}
+@keyframes tFill{from{background:transparent;box-shadow:inset 0 0 0 1.5px var(--acc);transform:scale(.85)}}
+.sech:has(.sechb){padding-right:8px}
+.fchev{flex:none;width:16px;height:16px;margin-left:-4px;color:var(--mute);transition:transform .35s cubic-bezier(.32,.72,0,1)}
+.sechb[aria-expanded=true] .fchev{transform:rotate(180deg)}
+.list.unfold .item{animation:shItem .4s cubic-bezier(.2,.8,.2,1) backwards}
+.list.unfold .item:nth-child(2){animation-delay:30ms}.list.unfold .item:nth-child(3){animation-delay:60ms}.list.unfold .item:nth-child(4){animation-delay:90ms}.list.unfold .item:nth-child(n+5){animation-delay:120ms}
+/* weekly progress mirrors today's: squares + count, and the same finishing moment */
+.wkr{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+
+.wkp h2{padding:0 14px 12px 2px}
+.hint2{margin:14px 0 0;font-size:13px;color:var(--mute);text-align:center}
+.hint2 b{font-weight:600;color:var(--ink)}
+.hint2 i{font-style:normal;white-space:pre}
+/* hints and the calendar line break between phrases, never inside one */
+.nw{white-space:nowrap}
+/* first visit to All habits: the top card shows the edge of its swipe buttons once, then settles back
+   (Edit shows fully and End halfway; Delete stays hidden) */
+.item.peek .swa{animation:peekA 1.5s cubic-bezier(.32,.72,0,1)}
+.item.peek .sw .pw{animation:peekB 1.5s cubic-bezier(.32,.72,0,1)}
+@keyframes peekA{0%,100%{transform:translateX(100%)}30%,62%{transform:translateX(calc(100% - 86px))}}
+@keyframes peekB{0%,100%{transform:none;opacity:1}30%,62%{transform:translateX(-44px);opacity:.5}}
+/* reordering: the held card lifts with a deeper shadow; the page stops scrolling under the finger */
+.sw .row{-webkit-touch-callout:none}
+#list .item.lift{position:relative;z-index:3;transition:none;box-shadow:0 0 0 .5px light-dark(rgb(70 45 20/.08),rgb(255 255 255/.08)),0 18px 40px -10px light-dark(rgb(70 45 20/.28),rgb(0 0 0/.6));animation:liftIn .2s cubic-bezier(.2,.8,.2,1)}
+#list .item.settle{position:relative;z-index:3}
+@keyframes liftIn{from{transform:none}}
+body.reordering{-webkit-user-select:none;user-select:none}
+body.reordering #list .item:not(.lift) .row{pointer-events:none}
+
+.later .name,.later .chk{opacity:.55}
+.exp{padding:2px 16px 18px}
+.cnav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cnav b{font-size:17px}
+.cnav button{width:40px;height:40px;border-radius:50%;background:var(--soft);font-size:20px;line-height:1}
+.cnav button:disabled{opacity:.3}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal .h{font-size:13px;color:var(--mute);text-align:center;padding-bottom:2px}
+.d{aspect-ratio:1;max-height:52px;border-radius:10px;background:var(--soft);display:grid;place-items:center;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
+.d.y{background:var(--acc);color:#fff}
+.d.w{background:var(--accsoft)}
+.d.t{box-shadow:inset 0 0 0 2px var(--ink)}
+.d.y.t{box-shadow:inset 0 0 0 2px var(--ink)}
+.d:disabled{opacity:.35}
+.d.x{background:none}
+.d.off:not(.y){background:none;color:var(--mute);box-shadow:inset 0 0 0 1px var(--line)}
+.legend{color:var(--mute);font-size:13px;margin-top:12px}
+.legend b{color:var(--ink)}
+</style>
+  <div id="dhead"></div>
+  <ul class="list" id="list"></ul>
+  <div id="wkly"></div>
+  <div id="allset"></div>
+
+<style>
+.sheetbg{position:fixed;inset:0;z-index:20;background:rgb(0 0 0/.38);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center;animation:bgIn .32s ease-out}
+.sheetbg[hidden]{display:none}
+.sheet{width:100%;max-width:560px;background:var(--bg);border-radius:24px 24px 0 0;padding:10px 20px calc(env(safe-area-inset-bottom) + 18px);display:grid;gap:12px;box-shadow:0 -10px 40px rgb(0 0 0/.18);animation:sheetIn .5s cubic-bezier(.32,.72,0,1)}
+.sheet::before{content:"";justify-self:center;width:38px;height:5px;border-radius:3px;background:var(--line)}
+.shead{display:flex;align-items:center;justify-content:space-between}
+.shead h2{margin:0;font-size:20px;font-weight:800;letter-spacing:-.01em}
+.scancel{min-height:44px;padding:0 4px;color:var(--mute);font-weight:600;font-size:17px}
+.sheet .go{min-height:52px;border-radius:14px;margin-top:4px}
+.det{gap:12px;max-height:calc(100dvh - 40px);overflow-y:auto;overscroll-behavior:contain}
+.det .shead{align-items:flex-start}
+.det .shead h2{font-size:20px;overflow-wrap:anywhere}
+.dmeta{color:var(--mute);font-size:15px;margin-top:2px;display:flex;align-items:center;gap:6px}
+.dmeta .dot{opacity:.6}
+.det .exp{padding:0 0 4px}
+.rsheet{gap:14px;max-height:calc(100dvh - 30px);overflow-y:auto;overscroll-behavior:contain}
+.rsum{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:8px;background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:0 0 0 .5px light-dark(rgb(70 45 20/.07),rgb(255 255 255/.06))}
+.rsum label{display:grid;gap:2px;min-width:0}
+.rsum input{width:100%;min-width:0;min-height:44px;border:0;margin:0;padding:0 10px;border-radius:12px;background:var(--soft);color:var(--ink);font:600 16px/1.2 inherit;font-variant-numeric:tabular-nums;-webkit-appearance:none;appearance:none}
+.rsum input::-webkit-date-and-time-value{text-align:inherit}
+.rsum input::-webkit-calendar-picker-indicator{display:none}
+.rsum input.wait{color:var(--mute)}
+@media (max-width:360px){.rsum{padding:10px}.rsum input{padding:0 6px;font-size:15px}}
+.rsum input:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--acc);background:var(--card)}
+.rsum small{font-size:12px;font-weight:600;color:var(--mute)}
+
+.rsum i{font-style:normal;font-size:15px;color:var(--mute);text-align:center;padding-bottom:12px}
+.toast{position:fixed;z-index:15;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:min(520px,calc(100% - 32px));display:flex;align-items:center;gap:9px;padding:6px 6px 6px 14px;border-radius:22px;background:color-mix(in srgb,light-dark(#fff,#2a2623) 86%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(20px);backdrop-filter:saturate(1.6) blur(20px);color:var(--ink);font-size:15px;font-weight:600;box-shadow:0 0 0 .5px light-dark(rgb(70 45 20/.1),rgb(255 255 255/.08)),0 10px 30px -8px light-dark(rgb(70 45 20/.24),rgb(0 0 0/.6));animation:toastIn .4s cubic-bezier(.32,.72,0,1)}
+.toast[hidden]{display:none}
+/* a short note sized to its text, frosted like the header and tab bar; a small grey icon says what happened */
+.toast .tic{flex:none;width:16px;height:16px;color:var(--mute)}
+.toast .tic:empty{display:none}
+.toast span{min-width:0;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* a bar without Undo is just a note: it may wrap to two lines */
+.toast.note{padding:11px 16px 11px 14px}
+.toast.note span{white-space:normal;line-height:1.35}
+#tmsg.two{display:flex;flex-direction:column;gap:2px;flex:1}
+.toast.wide{min-width:min(300px,calc(100% - 32px));padding:9px 8px 9px 16px;gap:12px}
+#tmsg.two b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tmsg.two small{font-size:13px;font-weight:500;color:var(--mute)}
+.toast button{position:relative;flex:none;display:flex;align-items:center;gap:4px;min-height:32px;padding:0 12px 0 10px;border-radius:999px;background:light-dark(#f1ebe4,#3a3531);color:var(--ink);font-size:14px;font-weight:600}
+.toast button::after{content:"";position:absolute;inset:-6px}
+.toast button[hidden]{display:none}
+.toast button svg{width:14px;height:14px}
+.toast button:active{transform:scale(.95)}
+.toast.out{animation:toastOut .22s ease-in forwards}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,8px) scale(.96)}}
+@keyframes toastOut{to{opacity:0;transform:translate(-50%,6px) scale(.97)}}
+@keyframes tFade{to{opacity:0}}
+.snote{margin:0;color:var(--mute);font-size:13px}
+.sdup{margin-top:-4px;padding-left:2px;color:var(--red);font-weight:500}
+@keyframes bgIn{from{background:rgb(0 0 0/0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}
+@keyframes sheetIn{from{transform:translateY(100%)}}
+/* the panel's contents settle in a beat after it, one after another */
+.sheetbg:not(.closing) .sheet>*{animation:shItem .45s cubic-bezier(.2,.8,.2,1) backwards}
+.sheet>:nth-child(2){animation-delay:60ms!important}.sheet>:nth-child(3){animation-delay:100ms!important}.sheet>:nth-child(4){animation-delay:140ms!important}.sheet>:nth-child(5){animation-delay:180ms!important}.sheet>:nth-child(n+6){animation-delay:220ms!important}
+@keyframes shItem{from{opacity:0;transform:translateY(12px)}}
+/* closing: slide down and fade, rather than vanishing */
+.sheetbg.closing{animation:bgOut .25s ease-in forwards;pointer-events:none}
+.sheetbg.closing .sheet{animation:sheetOut .25s cubic-bezier(.4,0,.9,.6) forwards}
+@keyframes bgOut{to{background:rgb(0 0 0/0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}
+@keyframes sheetOut{to{transform:translateY(100%)}}
+.sheet input{width:100%;min-height:50px;padding:0 16px;border:1px solid var(--line);border-radius:14px;background:var(--soft);font-size:17px}
+.sheet input::placeholder{color:var(--mute)}
+.seg{grid-column:1/-1;display:flex;background:var(--soft);border-radius:12px;padding:3px}
+.seg button{flex:1;min-height:42px;padding:0 6px;border-radius:10px;font-size:15px;font-weight:600;color:var(--mute)}
+.dpick{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.dpick button{aspect-ratio:1;max-height:46px;border-radius:50%;background:var(--soft);font-weight:700;color:var(--mute)}
+.dpick button[aria-pressed=true]{background:var(--acc);color:#fff}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.14)}
+.go{min-height:50px;padding:0 22px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:700}
+.go:disabled{opacity:.35}
+</style>
+
+
+</section>
+
+<style>
+.recap{position:fixed;inset:0 0 calc(63px + env(safe-area-inset-bottom)) 0;z-index:10;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 20px) 20px 14px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.recap::-webkit-scrollbar{display:none}
+.rhead{max-width:520px;width:100%;margin:0 auto 14px}
+.rtitle{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#rper{flex:none}
+@media (max-width:360px){#rper .perlist button{padding:0 9px;font-size:13px}}
+.dots{position:absolute;z-index:2;top:16px;left:50%;transform:translateX(-50%);width:min(420px,100%);padding:0 22px;display:flex;gap:4px;pointer-events:none;color:#fff}
+.dots.dk,.rhint.dk{color:#241e19}
+.rhint{position:absolute;z-index:2;bottom:16px;left:50%;transform:translateX(-50%);width:min(420px,100%);padding:0 24px;display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:#fff;opacity:.75;pointer-events:none}
+
+/* logo + name on the cover and the last card, so a screenshot says where it came from */
+.dots i{flex:1;height:3px;border-radius:3px;background:currentColor;opacity:.3;transition:opacity .2s}
+.dots i.on{opacity:1}
+
+.rcards{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;max-width:420px;width:100%;margin:0 auto}
+.rcards::-webkit-scrollbar{display:none}
+.card{flex:0 0 100%;scroll-snap-align:start;display:flex}
+.card>div{position:relative;flex:1;min-height:0;border-radius:26px;cursor:pointer;display:flex;overflow:hidden}
+/* each card's quiet share icon (top right, under the progress lines) */
+.cshare{position:absolute;z-index:3;top:26px;right:14px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;color:inherit;background:color-mix(in srgb,currentColor 8%,transparent);transition:opacity .15s,transform .15s}
+.cshare svg{width:18px;height:18px;opacity:.7}
+.cshare::after{content:"";position:absolute;inset:-6px}
+.cshare:active{transform:scale(.92)}
+.cshare[aria-busy=true]{opacity:.4}
+.shimg{display:block;width:min(100%,300px);max-height:62vh;object-fit:contain;margin:4px auto 6px;border-radius:14px;box-shadow:0 0 0 .5px light-dark(rgb(70 45 20/.12),rgb(255 255 255/.1)),0 10px 30px -8px rgb(0 0 0/.25);-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+/* the card keeps its shape; only what's inside scrolls (and fades under the dashes and at the bottom) */
+.cin{flex:1;min-width:0;min-height:0;padding:68px 24px 68px;display:flex;flex-direction:column;justify-content:safe center;gap:12px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.cin::-webkit-scrollbar{display:none}
+.cin.long{--m:linear-gradient(transparent 46px,#000 66px,#000 calc(100% - 92px),transparent calc(100% - 60px));   /* fades out under the progress lines and well above the "2 of 6" counter */-webkit-mask-image:var(--m);mask-image:var(--m)}
+.cin.long.end{--m:linear-gradient(transparent 46px,#000 66px)}
+@media (max-height:760px){.cin{padding:60px 20px 62px;gap:8px}.card .big{font-size:clamp(52px,17vw,90px)}.card .mid{font-size:clamp(30px,9vw,44px)}.hl{padding:10px 0}.rctl{gap:8px;padding-bottom:8px}}
+@media (max-height:700px){.cin{gap:6px;padding:56px 20px 58px}.card .k{font-size:15px}.hl{padding:6px 0}.hl b{font-size:clamp(21px,6vw,28px)}.hl span{display:none}.hl small{font-size:12px}.card .sub{font-size:16px}.rhead{margin-bottom:10px}}
+.card .k{font-size:16px;font-weight:700;opacity:.8}
+.card .big{font-size:clamp(64px,22vw,112px);line-height:.92;font-weight:800;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.card .mid{font-size:clamp(34px,10vw,52px);line-height:1.02;font-weight:800;letter-spacing:-.025em;overflow-wrap:anywhere}
+.card .sub{font-size:18px;line-height:1.35;opacity:.88}
+.o{background:var(--acc);color:#fff}
+/* cover and wrap: white, calm; the logo's six squares fill with your % (70% = 4 of 6), orange only for progress */
+.w{background:#fff;color:#241e19}
+.w .sub,.w .cvs{color:#8a7f75;opacity:1}
+.w.cov>.cin>.k{margin-top:0}.w.cov>.cin>.sub{margin-bottom:0}.w.cov .cvs{margin-bottom:auto}
+.csq{display:grid;grid-template-columns:repeat(3,max(26px,min(54px,11vw,5.6vh)));gap:max(6px,min(11px,1.3vh));margin:auto 0 clamp(10px,3vh,26px)}   /* sized by height too, so short phones keep every line */
+.csq i{aspect-ratio:1;border-radius:28%;box-shadow:inset 0 0 0 2px #ffc2a8;animation:csqIn .5s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(120ms + var(--i)*80ms)}
+.csq i.f{background:#ff5a1f;box-shadow:none}
+@keyframes csqIn{from{opacity:0;transform:scale(.4)}}
+@media (prefers-reduced-motion:reduce){.csq i{animation:none}}
+@media (max-height:620px){.cin{padding:50px 20px 54px}.w.cov .csq{grid-template-columns:repeat(3,24px);gap:5px;margin-bottom:10px}.w.cov .big{font-size:52px}}   /* the shortest phones: the whole cover fits */
+.b{background:#1f1f1f;color:#fff}.l{background:#fff;color:#111}.p{background:#ffe6dc;color:#111}
+.mb{display:grid;grid-template-columns:2.6em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px;font-weight:600}
+.mb i{display:block;height:12px;border-radius:6px;background:var(--acc);min-width:4px}
+.mb.best i{background:#fff}.mbs{display:grid;gap:7px;margin-top:6px}
+.mb i{background:var(--acc)}
+.cl{display:grid;gap:2px}.cl b{font-size:17px;overflow-wrap:anywhere}
+.mb b{text-align:right;font-variant-numeric:tabular-nums}
+.mb.none{opacity:.35}.mb.none i{min-width:0}
+.all{display:grid;gap:14px;margin-top:8px}
+.an{display:flex;justify-content:space-between;gap:10px;font-size:16px}
+.an b{overflow-wrap:anywhere}.an span{flex:none;font-weight:800;font-variant-numeric:tabular-nums}
+.abar{height:10px;border-radius:5px;background:rgb(0 0 0/.08);margin:5px 0 4px;overflow:hidden}
+.abar i{display:block;height:100%;background:var(--acc);border-radius:5px}
+.am{font-size:13px;opacity:.65}
+.vs{font-size:15px;opacity:.7;margin-top:-6px}
+.cvs{margin-top:10px;font-size:16px;font-weight:600;opacity:.85}
+.an small{font-size:13px;opacity:.55;font-weight:700}
+.abar{position:relative}
+.hl{display:grid;gap:2px;padding:14px 0;border-top:1px solid rgb(0 0 0/.08)}
+/* Your week: seven slim bars, Mon to Sun; the strongest day full orange */
+.wkl{font-size:clamp(28px,8vw,36px)!important;line-height:1.1}
+.wks{font-size:16px!important;opacity:.8;margin-top:-2px}
+.wkb{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:120px;margin:8px 0 6px}
+.wkb>div{display:grid;grid-template-rows:1fr auto;gap:6px;text-align:center;font-size:13px;font-weight:700;opacity:.75}
+.wkb>div.hi{opacity:1}
+.wkb i{align-self:end;display:block;border-radius:6px;background:var(--acc);opacity:.55}
+.wkb .hi i{opacity:1}
+.hl:first-of-type{border-top:0}
+.hl small{font-size:13px;font-weight:700;opacity:.6}
+.hl b{font-size:clamp(28px,8vw,40px);line-height:1.05;font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
+.hl span{font-size:16px;opacity:.8}
+.rt{display:inline-block;margin-left:6px;font-weight:800}
+.rt.up{color:#15803d}.rt.down{color:#d92d20}.rt.same{opacity:.45}
+.rt.new{font-size:11px;padding:2px 7px;border-radius:999px;background:rgb(0 0 0/.07);opacity:.7;vertical-align:2px}
+.cov>.cin{justify-content:flex-start!important}.cov>.cin>.k,.cov>.cin>.mid:first-of-type{margin-top:auto}.cov>.cin>.sub{margin-bottom:auto}
+
+
+
+
+.perlist{display:flex;align-self:flex-start;background:light-dark(#efe7de,#2a2623);border-radius:999px;padding:3px}
+.perlist button{min-height:32px;padding:0 15px;border-radius:999px;color:var(--mute);font-weight:600;font-size:14px;transition:background .2s,color .2s}
+.perlist button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgb(70 45 20/.14)}
+.rctl{padding:0 0 14px;max-width:520px;width:100%;margin:0 auto;display:grid;gap:10px}
+.rbody{flex:1 1 0;min-height:380px;position:relative;display:flex}
+
+
+.rrange{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:0 16px;background:var(--card);border-radius:16px;box-shadow:0 0 0 .5px light-dark(rgb(70 45 20/.07),rgb(255 255 255/.06));text-align:left;color:var(--ink)}
+.rrange svg{flex:none;color:var(--acc)}
+.rrange b{flex:1;font-size:16px;font-weight:700}
+.rrange span{flex:none;font-size:14px;font-weight:600;color:var(--mute)}
+.rnav{display:flex;align-items:center;justify-content:space-between;background:var(--card);border-radius:16px;padding:6px;box-shadow:0 0 0 .5px light-dark(rgb(70 45 20/.07),rgb(255 255 255/.06))}
+.rnav b{font-size:16px;font-weight:700}
+.rnav button{width:40px;height:40px;border-radius:12px;background:var(--soft);font-size:22px;line-height:1;color:var(--ink)}
+.rnav button:disabled{opacity:.35}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</style>
+<div class="recap" id="recap" hidden role="dialog" aria-modal="true" aria-label="Recap">
+  <div class="rhead"><div class="over"><button type="button" class="rback" id="rback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg>You</button></div><div class="rtitle"><h1>Recap</h1><div id="rper"></div></div></div>
+  <div class="rctl" id="rctl"></div>
+  <div class="rbody"><div class="rcards" id="rcards"></div><div class="dots" id="rdots" aria-hidden="true"></div><div class="rhint" id="rhint" aria-hidden="true"></div></div>
+</div>
+
+<style>
+/* ---------- You tab: same header as every tab, then a quiet summary line, then grouped cards ---------- */
+.mepg{position:fixed;inset:0 0 calc(63px + env(safe-area-inset-bottom)) 0;z-index:10;background:var(--bg);color:var(--ink);padding:calc(env(safe-area-inset-top) + 20px) calc(env(safe-area-inset-right) + 20px) 28px calc(env(safe-area-inset-left) + 20px);overflow-y:auto;overscroll-behavior:contain}
+.mepg:not([hidden]){animation:rIn .2s ease-out}
+.mepg>*{width:100%;max-width:520px;margin-left:auto;margin-right:auto}
+.mepg .rhead{margin-bottom:0}
+.mepg .rtitle{min-height:36px}
+@media (max-width:360px){.mepg .rtitle{min-height:0}}
+.mline{display:flex;align-items:center;min-height:40px;margin-top:10px;margin-bottom:18px;color:var(--mute);font-size:15px;font-weight:600}
+.mbody{display:grid;gap:10px}
+.mh{margin:16px 0 0;padding:0 2px;font-size:17px;font-weight:700}
+.mgroup,.mprof{background:var(--card);border-radius:20px;box-shadow:0 0 0 .5px light-dark(rgb(70 45 20/.07),rgb(255 255 255/.06)),0 1px 2px light-dark(rgb(70 45 20/.04),transparent),0 6px 16px -6px light-dark(rgb(70 45 20/.08),transparent)}
+.mgroup{overflow:hidden}
+.mrow{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:54px;padding:10px 18px;text-align:left;font-weight:600;transition:background .15s}
+.mrow+.mrow{border-top:1px solid var(--line)}
+button.mrow:active,.mprof:active{background:var(--soft)}
+.mrow small{flex:none;color:var(--mute);font-size:15px;font-weight:500}
+.mrow .two{display:grid;gap:1px}
+.mrow .chv{flex:none;color:var(--mute);font-size:20px;font-weight:500;line-height:1}
+.mrow .two small{font-size:13px}
+.mrow.red{color:var(--red)}
+.mprof{display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;text-align:left;transition:background .15s}
+.mav{flex:none;width:52px;height:52px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:22px;font-weight:700;text-transform:uppercase}
+.mwho{flex:1;display:grid;gap:2px}
+.mwho b,.mwho small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mwho b{font-size:19px;letter-spacing:-.01em}
+.mwho small{color:var(--mute);font-size:15px}
+.mwho .msy{font-size:13px}
+/* signed out: the profile and the sign-in row share one card */
+.msign .mprof{box-shadow:none;border-radius:0;background:none}
+.msign .mprof+.mrow{border-top:1px solid var(--line)}
+.mav.none{color:var(--mute)}.mav.none svg{width:26px;height:26px}
+.mwho b.add{color:var(--mute);font-weight:600;font-size:17px}
+.medit{flex:none;color:var(--mute);font-size:15px;font-weight:600}
+/* sign-in panel bits */
+.mtxt{margin:0;color:var(--mute);font-size:15px;line-height:1.45}
+.mtxt b{color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+.sheet input.mcode{min-height:62px;text-align:center;font-size:30px;font-weight:700;letter-spacing:.45em;padding:0 0 0 .45em;font-variant-numeric:tabular-nums}
+.merr{margin:-4px 0 0;color:var(--red);font-size:14px;font-weight:600}
+.mlinks{display:flex;justify-content:space-between;gap:12px;margin-top:-4px}
+.mlinks button{min-height:40px;font-size:15px;font-weight:600}
+.mlinks button:disabled{color:var(--mute)}
+.go.red{background:var(--red);color:#fff}
+.mfoot{margin:26px 0 4px;text-align:center;color:var(--mute);font-size:13px;font-weight:600}
+.mfoot b{color:var(--ink);font-weight:700}
+.mfoot small{display:block;margin-top:4px;font-size:12px;font-weight:500;opacity:.8}
+.mepg .prevday,.prevday{display:block;width:auto;margin:10px auto 0;min-height:36px;padding:0 16px;border-radius:18px;border:1px dashed var(--line);color:var(--mute);font-size:13px;font-weight:600;background:none}
+/* recap card at the top of Me */
+.mrec{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:80px;padding:14px 14px 14px 18px;text-align:left;background:var(--card);color:var(--ink);border-radius:20px;box-shadow:0 0 0 .5px light-dark(rgb(70 45 20/.07),rgb(255 255 255/.06)),0 1px 2px light-dark(rgb(70 45 20/.04),transparent),0 6px 16px -6px light-dark(rgb(70 45 20/.08),transparent);transition:background .15s}
+.mrl{flex:1;min-width:0;display:grid;gap:3px}
+.mro{flex:none;padding:8px 14px;border-radius:999px;background:light-dark(#f1ebe4,#3a3531);color:var(--ink);font-size:15px;font-weight:600}
+.mrl small{font-size:14px;color:var(--mute)}
+.mrt{font-size:17px;font-weight:700}
+.mfl{position:absolute;inset:0 96px 0 0;transform:scale(.62);transform-origin:100% 50%;pointer-events:none}
+.mrec>:not(.mfl){position:relative;z-index:1}
+.mfl b{position:absolute;animation:mflDrift var(--t) ease-in-out infinite alternate}
+.mfl i{display:block;width:100%;height:100%;border-radius:28%;box-shadow:inset 0 0 0 1.5px var(--acc-soft);opacity:0;transform:scale(.3);animation:mflIn .5s cubic-bezier(.34,1.56,.64,1) var(--d) forwards}
+.mfl i.f{animation:mflIn .5s cubic-bezier(.34,1.56,.64,1) var(--d) forwards,mflFill .5s ease calc(var(--d) + 600ms) forwards}
+@keyframes mflIn{to{opacity:1;transform:none}}
+@keyframes mflFill{to{background:var(--acc-soft);box-shadow:inset 0 0 0 1.5px transparent}}
+@keyframes mflDrift{from{transform:translate(0,0) rotate(var(--r0))}to{transform:translate(var(--dx),var(--dy)) rotate(var(--r1))}}
+@media (prefers-reduced-motion:reduce){.mfl i{opacity:1;transform:none}.mfl i.f{background:var(--acc-soft)}}
+@media (max-width:360px){.mfl b:nth-child(5),.mfl b:nth-child(6){display:none}}
+@media (max-width:340px){.mfl{display:none}}   /* on the smallest phones the card keeps just the figure and Open */
+.mrt,.mrl small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* the drifting squares sit small, between the figure and Open */
+.mrec:active{background:var(--soft)}
+.mrec{position:relative;overflow:hidden}
+/* recap now opens from Me, with a way back */
+.recap{z-index:11}
+.endpg{z-index:11}
+.mend{margin-top:10px}
+.elist{margin-top:18px}
+.cal.ro .d{pointer-events:none}
+.etal{flex:none;margin-right:12px;color:var(--mute);font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.rback{display:flex;align-items:center;gap:2px;margin:-10px 0 -10px -6px;padding:10px 12px 10px 0;color:var(--ink);font-size:15px;font-weight:600}
+.rback svg{width:20px;height:20px}
+/* panels follow the keyboard smoothly */
+.sheetbg{top:var(--vvt,0px);bottom:auto;height:100%}
+.sheet{padding-bottom:max(calc(env(safe-area-inset-bottom) + 18px),calc(var(--kbp,0px) + 10px));transition:padding-bottom .38s cubic-bezier(.32,.72,0,1)}
+.sheet{max-height:100%;overflow-y:auto;overscroll-behavior:contain}
+/* Week/Month switch: the little calendar fills in day by day up to today */
+.vizin .tmarks i{animation:segIn .34s cubic-bezier(.34,1.56,.64,1) backwards;animation-delay:calc(var(--i,0) * var(--st,40ms))}
+.tmarks.month{--st:14ms}
+@keyframes fadeIn{from{opacity:0}}
+/* Reduce Motion: nothing moves, but things still fade in */
+@media (prefers-reduced-motion:reduce){
+  .pg-in>:is(header,.dline,section),.recap:not([hidden]),.mepg:not([hidden]),.sheetbg,.sheet,.toast{animation:fadeIn .2s ease-out!important}
+  .toast.out{animation:tFade .2s ease-in forwards!important}
+  .vizin .seg7 i.y,.vizin .tmarks i,.vizin .ring{animation:fadeIn .3s ease-out backwards!important}
+  .vizin .ring .rf{animation:ringIn .6s ease-out backwards!important}
+}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.mcode.bad{animation:shake .35s}
+</style>
+<div class="mepg" id="me" hidden role="region" aria-label="You">
+  <div class="rhead"><div class="over"><svg class="mark" aria-hidden="true"><use href="#logo"/></svg><span id="mdate"></span></div><div class="rtitle"><h1>You</h1></div></div>
+  <p class="mline" id="mline"></p>
+  <div class="mbody" id="mbody"></div>
+  <p class="mfoot"><b>Rhyite</b> · write your rhythm<small id="mver"></small></p>
+  <!-- TEMPORARY (remove before sharing): replays the first open of the day -->
+  <button type="button" id="prevday" class="prevday">Preview first open</button>
+  <input type="file" id="mfile" accept=".json,application/json" hidden>
+</div>
+<!-- Ended habits: opened from You, like Recap; tap one for its days, swipe left to delete -->
+<div class="mepg endpg" id="endpg" hidden role="region" aria-label="Ended habits">
+  <div class="rhead"><div class="over"><button type="button" class="rback" id="eback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg>You</button></div><div class="rtitle"><h1>Ended habits</h1></div></div>
+  <ul class="list elist" id="elist"></ul>
+  <p class="hint2"><span class="nw"><b>Tap</b> for its days</span><i> · </i><span class="nw"><b>Swipe</b> to delete</span></p>
+</div>
+
+</div>
+<div class="sheetbg" id="sheetbg" hidden>
+  <form class="sheet" id="add" autocomplete="off" role="dialog" aria-modal="true" aria-labelledby="sheett">
+    <div class="shead"><h2 id="sheett">New habit</h2><button type="button" class="scancel" id="scancel">Cancel</button></div>
+    <input id="new-name" placeholder="e.g. Read 10 pages" maxlength="60" enterkeyhint="done" aria-label="Habit name" aria-describedby="sdup">
+    <p class="snote sdup" id="sdup" role="status" hidden></p>
+    <div class="seg" role="group" aria-label="How often">
+      <button type="button" data-f="daily" aria-pressed="true">Daily</button>
+      <button type="button" data-f="days" aria-pressed="false">Specific days</button>
+      <button type="button" data-f="weekly" aria-pressed="false">Weekly</button>
+    </div>
+    <div class="dpick" id="dpick" role="group" aria-label="Which days" hidden><button type="button" data-dow="1" aria-pressed="false" aria-label="Monday">M</button><button type="button" data-dow="2" aria-pressed="false" aria-label="Tuesday">T</button><button type="button" data-dow="3" aria-pressed="false" aria-label="Wednesday">W</button><button type="button" data-dow="4" aria-pressed="false" aria-label="Thursday">T</button><button type="button" data-dow="5" aria-pressed="false" aria-label="Friday">F</button><button type="button" data-dow="6" aria-pressed="false" aria-label="Saturday">S</button><button type="button" data-dow="0" aria-pressed="false" aria-label="Sunday">S</button></div>
+    <p class="snote" id="snote" hidden>Days before today keep their old schedule.</p>
+    <button class="go" id="go" type="button" disabled>Add habit</button>
+  </form>
+</div>
+<div class="sheetbg" id="shbg" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shttl">
+    <div class="shead"><div><h2 id="shttl">Save or share</h2><div class="dmeta">Touch and hold the image to save or share it.</div></div><button type="button" class="scancel" id="shclose">Done</button></div>
+    <img id="shimg" class="shimg" alt="Your recap card">
+  </div>
+</div>
+<div class="sheetbg" id="detbg" hidden>
+  <div class="sheet det" role="dialog" aria-modal="true" aria-labelledby="dttl">
+    <div class="shead"><div><h2 id="dttl"></h2><div class="dmeta" id="dmeta"></div></div><button type="button" class="scancel" id="dclose">Done</button></div>
+    <div id="dcal"></div>
+  </div>
+</div>
+<div class="sheetbg" id="rangebg" hidden>
+  <div class="sheet rsheet" role="dialog" aria-modal="true" aria-labelledby="rgt">
+    <div class="shead"><h2 id="rgt">Custom range</h2><button type="button" class="scancel" id="rgcancel">Cancel</button></div>
+    <div class="rsum" id="rgsum"></div>
+    <button type="button" class="go" id="rgapply">Show recap</button>
+  </div>
+</div>
+<div class="sheetbg" id="mebg" hidden>
+  <form class="sheet" id="msheet" autocomplete="off" role="dialog" aria-modal="true" aria-labelledby="mst" novalidate></form>
+</div>
+<div class="toast" id="toast" role="status" hidden><svg class="tic" id="ticon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span id="tmsg"></span><button type="button" id="tundo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Undo</button></div>
+<nav class="tabbar" aria-label="Main"><div>
+  <button type="button" data-page="today" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="f" cx="12" cy="12" r="9"/><path class="k" d="M8 12.5l2.7 2.7L16.2 9.5"/></svg>Today</button>
+  <button type="button" data-page="all" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10"/><g stroke-width="1.6"><rect class="f" x="3" y="4" width="4" height="4" rx="1.2"/><rect class="f" x="3" y="10" width="4" height="4" rx="1.2"/><rect class="f" x="3" y="16" width="4" height="4" rx="1.2"/></g></svg>Habits</button>
+  <button type="button" id="meopen" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle class="f" cx="12" cy="8.5" r="3.8"/><path class="f" stroke-linejoin="round" d="M4.8 20c.9-3.6 3.8-5.6 7.2-5.6s6.3 2 7.2 5.6z"/></svg>You</button>
+</div></nav>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+/* ---------- storage: one place to swap for cloud sync later ---------- */
+const KEY='habits.v1';
+let memory=null;
+const Store={
+  load(){
+    try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.habits))return d}catch(e){}
+    return memory||{v:1,habits:[]};
+  },
+  save(d){memory=d;try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+};
+let data=Store.load();
+const save=()=>{Store.save(data);render()};
+
+/* ---------- dates (local time, YYYY-MM-DD keys, weeks start Monday) ---------- */
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+const monday=d=>addDays(new Date(d.getFullYear(),d.getMonth(),d.getDate()),-((d.getDay()+6)%7));
+const uid=()=>(self.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- habit logic ---------- */
+// Fast lookups: each habit's check-ins are kept in a Set, rebuilt only when its list changes.
+const CACHE=new WeakMap();
+function info(h){
+  let c=CACHE.get(h);
+  if(!c||c.d!==h.done){c={d:h.done,set:new Set(h.done),since:h.done.reduce((a,k)=>k<a?k:a,h.created)};CACHE.set(h,c)}
+  return c;
+}
+const has=(h,k)=>info(h).set.has(k);
+const weekDone=(h,mon)=>{for(let i=0;i<7;i++)if(has(h,key(addDays(mon,i))))return true;return false};
+const parseKey=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+// A habit counts on a day from its start (creation or first check-in) until it was ended.
+const inGap=(h,k)=>(h.off||[]).some(([a,b])=>k>=a&&k<=b);
+const active=(h,k)=>k>=info(h).since&&(!h.ended||k<=h.ended)&&!inGap(h,k);
+const activeWeek=(h,mon)=>{for(let i=0;i<7;i++)if(active(h,key(addDays(mon,i))))return true;return false};
+const locked=(h,k)=>(h.ended&&k>h.ended)||inGap(h,k);   // days that can't be edited
+const shown=(h,from,to)=>{if(!h.ended)return true;for(let d=new Date(from);d<=to;d=addDays(d,1))if(active(h,key(d)))return true;return false};
+const fmtKey=k=>parseKey(k).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
+// habits can be: every day ('daily'), specific weekdays ('days', with h.days = [0..6], 0 = Sunday), or once a week ('weekly')
+// A habit's schedule can change over time: h.past holds earlier schedules, each with the last day it applied ("until").
+// Every date is counted with the schedule that applied on that date.
+function schedAt(h,k){for(const p of h.past||[])if(k<=p.until)return p;return h}
+const weeklyAt=(h,k)=>schedAt(h,k).freq==='weekly';
+const scheduledAt=(h,d)=>{const s=schedAt(h,key(d));return s.freq!=='days'||(s.days||[]).includes(d.getDay())};
+const due=(h,k)=>active(h,k)&&!weeklyAt(h,k)&&scheduledAt(h,parseKey(k));
+const dueToday=h=>h.freq==='weekly'||scheduledAt(h,today());
+const SHORT=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const flame=(n,label)=>`<span class="flame" aria-label="${label}">${FLAME}${n}</span>`;
+const FLAME='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1c.4 1.9 2.8 2.9 2.8 5.6A2.8 2.8 0 0 1 3.2 6.6C3.2 5.3 4 4.5 4.6 4c.1 1 .6 1.5 1.1 1.6C5.4 4.2 5.4 2.4 6 1z"/></svg>';
+function schedText(h){
+  if(h.freq==='weekly')return 'Weekly';
+  if(h.freq!=='days')return 'Daily';
+  const d=[...h.days].sort((a,b)=>(a+6)%7-(b+6)%7);
+  if(d.length===2&&d.includes(0)&&d.includes(6))return 'Weekends';
+  if(d.length===5&&!d.includes(0)&&!d.includes(6))return 'Weekdays';
+  return d.map(i=>SHORT[i]).join(d.length===2?' & ':', ');
+}
+const doneNow=h=>h.freq==='weekly'?weekDone(h,monday(today())):has(h,key(today()));
+function streak(h){
+  let n=0;
+  if(h.freq==='weekly'){
+    let m=monday(today());if(!weekDone(h,m))m=addDays(m,-7);
+    while(weekDone(h,m)){n++;m=addDays(m,-7)}
+  }else{
+    // consecutive scheduled days done; days a habit isn't scheduled on are skipped, not counted as misses
+    let d=today();if(!has(h,key(d)))d=addDays(d,-1);
+    const since=info(h).since;
+    while(key(d)>=since){
+      if(weeklyAt(h,key(d)))break;
+      if(!scheduledAt(h,d)){d=addDays(d,-1);continue}
+      if(!has(h,key(d)))break;
+      n++;d=addDays(d,-1);
+    }
+  }
+  return n;
+}
+function toggleDay(h,k){h.done=has(h,k)?h.done.filter(x=>x!==k):[...h.done,k]}
+function toggleWeek(h,mon){
+  const a=key(mon),b=key(addDays(mon,6));
+  if(weekDone(h,mon))h.done=h.done.filter(k=>k<a||k>b);
+  else{const t=key(today());h.done=[...h.done,t>=a&&t<=b?t:a]}
+}
+const find=id=>data.habits.find(h=>h.id===id);
+const hapL=(()=>{const l=document.createElement('label');l.id='hap';l.setAttribute('aria-hidden','true');l.innerHTML='<input type="checkbox" switch tabindex="-1">';l.style.cssText='position:fixed;left:-99px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none';document.body.append(l);return l})();
+function haptic(ms){try{if(navigator.vibrate&&navigator.vibrate(ms||8))return}catch(_){}try{hapL.click()}catch(_){}}
+// streak milestones: 7, 30 and 100 days (4, 12 and 52 weeks for once-a-week habits)
+const roll=(v,old)=>old==null||old===v?`${v}`:`<span class="roll ${v>old?'up':'dn'}"><b>${old}</b><b>${v}</b></span>`;
+const isMile=(h,n)=>(h.freq==='weekly'?[4,12,52]:[7,30,100]).includes(n);
+
+/* ---------- state ---------- */
+const firstOfMonth=d=>new Date(d.getFullYear(),d.getMonth(),1);
+let freq='daily',calMonth=firstOfMonth(today()),calWeek=monday(today()),monthStart=firstOfMonth(today());
+
+/* ---------- one habit's calendar (opens under its row): a week strip or a month, following the switch ---------- */
+let calForce=null;   // an ended habit's calendar is always a month
+const calView=()=>calForce||(page==='today'?'week':period);
+function calendar(h){
+  const t=today(),tk=key(t),wk=h.freq==='weekly';
+  const cell=d=>{
+    const k=key(d),yes=has(h,k),cov=!yes&&wk&&weekDone(h,monday(d)),off=!weeklyAt(h,k)&&!scheduledAt(h,d);
+    return `<button class="d${yes?' y':''}${cov?' w':''}${off?' off':''}${k===tk?' t':''}" type="button" data-act="day" data-k="${k}" ${d>t||locked(h,k)?'disabled':''} aria-pressed="${yes}" aria-label="${esc(h.name)} ${k}">${d.getDate()}</button>`;
+  };
+  const nav=(label,atEnd)=>`<div class="cnav"><button type="button" data-act="cprev" aria-label="Earlier">‹</button><b>${label}</b><button type="button" data-act="cnext" aria-label="Later" ${atEnd?'disabled':''}>›</button></div>`;
+  const head=['M','T','W','T','F','S','S'].map(l=>`<div class="h">${l}</div>`).join('');
+  let top,grid,T;
+  if(calView()==='week'){
+    const s=calWeek,e=addDays(s,6),cur=monday(t),diff=Math.round((cur-s)/6048e5);
+    const f=d=>d.toLocaleDateString(undefined,{month:'short',day:'numeric'});
+    top=nav(diff===0?'This week':diff===1?'Last week':`${f(s)} – ${f(e)}`,s>=cur);
+    grid=head+[...Array(7)].map((_,i)=>cell(addDays(s,i))).join('');
+    T=tally(h,s,e,true);
+  }else{
+    const y=calMonth.getFullYear(),m=calMonth.getMonth(),e=new Date(y,m+1,0);
+    top=nav(calMonth.toLocaleDateString(undefined,{month:'long',year:'numeric'}),calMonth>=firstOfMonth(t));
+    grid=head+'<div class="d x"></div>'.repeat((calMonth.getDay()+6)%7)+[...Array(e.getDate())].map((_,i)=>cell(new Date(y,m,i+1))).join('');
+    T=tally(h,calMonth,e,false);
+  }
+  const unit=wk?(calView()==='week'?'':T.exp===1?' week':' weeks'):T.exp===1?' day':' days';
+  const summary=wk&&calView()==='week'?(T.done?'<b>Done this week</b>':'Not done yet this week'):`<b>${T.done} of ${T.exp}</b>${unit}`;
+  return `<div class="exp">${top}<div class="cal${h.ended?' ro':''}">${grid}</div><div class="legend">${h.ended?(()=>{const e=endInfo(h),u=h.freq==='weekly'?' weeks':' days';return e.tally?`<b>${e.tally}</b>${u}`:'Not started'})():`<span class="nw">${T.exp?summary:'Not started yet'} ·</span> <span class="nw">Tap a day to tick or untick it${h.freq==='days'?' ·':''}</span>${h.freq==='days'?' <span class="nw">faded days are off</span>':''}`}</div></div>`;
+}
+
+/* ---------- progress for the chosen period (this week / this month) ---------- */
+let period='week';try{const v=localStorage.getItem('habits.period');if(v==='month')period=v}catch(e){}
+// Done vs expected over a range (a week or a month), plus where you'd be if you'd kept up every day so far.
+function tally(h,start,end,oneWeek){
+  const t=today(),tk=key(t);
+  let done=0,exp=0,pace=0;
+  for(let d=new Date(start);d<=end;d=addDays(d,1)){
+    const k=key(d);
+    if(weeklyAt(h,k)){
+      if(oneWeek?d.getTime()!==start.getTime():d.getDay()!==1)continue;   // one slot per week
+      if(!activeWeek(h,d))continue;
+      exp++;if(weekDone(h,d))done++;if(addDays(d,6)<t)pace++;
+    }else{
+      if(!due(h,k))continue;
+      exp++;if(has(h,k))done++;if(k<tk)pace++;
+    }
+  }
+  return {done,exp,pace};
+}
+function progress(h){
+  const t=today(),wk=h.freq==='weekly';
+  const start=period==='week'?monday(t):firstOfMonth(t);
+  const end=period==='week'?addDays(start,6):new Date(t.getFullYear(),t.getMonth()+1,0);
+  return {...tally(h,start,end,period==='week'),unit:wk?(period==='week'?'':'weeks'):'days',left:Math.round((end-t)/864e5)};
+}
+
+/* ---------- Today ---------- */
+const blank=(t,sub,btn,empty)=>`<li class="blank${empty?' none':''}"><svg class="blogo" viewBox="19 29 62 42" aria-hidden="true"><rect x="21.7" y="32.2" width="14.6" height="14.6" rx="3.8" class="f"/><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="42.7" y="32.2" width="14.6" height="14.6" rx="3.8"/><rect x="63.7" y="32.2" width="14.6" height="14.6" rx="3.8"/><rect x="21.7" y="53.2" width="14.6" height="14.6" rx="3.8"/><rect x="42.7" y="53.2" width="14.6" height="14.6" rx="3.8"/><rect x="63.7" y="53.2" width="14.6" height="14.6" rx="3.8"/></g></svg><b>${t}</b><span>${sub}</span>${btn?`<button type="button" class="enew">${btn}</button>`:''}</li>`;
+let page='today';try{localStorage.removeItem('habits.page')}catch(e){}   // the app always opens on Today; coming back from the background keeps the current tab
+function renderToday(){
+  const hs=data.habits.filter(h=>!h.ended),list=$('#list'),isAll=page==='all';
+  if(isAll)$('#allset').innerHTML='';
+  // exactly one tab is selected: Me (with its Recap) when open, otherwise the current page
+  const meOn=!$('#me').hidden||!$('#recap').hidden;
+  document.querySelectorAll('.tabbar [data-page]').forEach(b=>b.setAttribute('aria-pressed',!meOn&&b.dataset.page===page));
+  $('#meopen').setAttribute('aria-pressed',meOn);
+  $('#ttl').textContent=isAll?'All habits':'Today\'s check-in';
+  $('#pswitch').hidden=!isAll||!hs.length;
+  if(!hs.length){
+    // ended habits are only ever shown in the Ended row on Habits, so the empty message never mentions them
+    list.innerHTML=data.habits.length?blank('Nothing to check in','Add a habit to start your day.','Add a habit',true):blank('No habits yet','Start with one small thing you\'d like to do more often.','Add your first habit',true);
+    $('#dline').hidden=true;$('#wkly').innerHTML='';$('#dhead').innerHTML='';
+    return;
+  }
+  const t=today(),daysLeft=7-((t.getDay()+6)%7);   // days left this week, today included
+  const pg=isAll?new Map(hs.map(h=>[h,progress(h)])):null;
+  const row=h=>{
+    const d=doneNow(h),s=streak(h),wk=h.freq==='weekly',off=isAll&&!dueToday(h);
+    const streakTxt=s>1?`${s}-${wk?'week':'day'} streak`:'';
+    // Habits page: a small schedule chip and a flame + number for the streak (progress on the right shows "done")
+    const meta=isAll?`<span>${schedText(h)}</span>${s>1?`<span class="dot">·</span><span class="flame" aria-label="${streakTxt}">${FLAME}${s}</span>`:''}`
+      :'';   // Today: no meta line (the section header already says "This week")
+    const tag=isAll?`<button class="info" type="button" data-act="open" aria-haspopup="dialog">`:`<button class="info" type="button" data-act="toggle" aria-hidden="true" tabindex="-1">`;
+    const info=`${tag}<span class="name">${esc(h.name)}</span>${meta?`<span class="meta tags">${meta}</span>`:''}</button>`;
+    if(!isAll)   // Today: tick + name
+      return `<li class="item" data-id="${esc(h.id)}"><div class="row trow ${d?'done':''}"><button class="chk${justTicked===h.id?' pop':''}" type="button" data-act="toggle" aria-pressed="${d}" aria-label="Mark ${esc(h.name)} done">${CHECK}</button>${info}${mileId===h.id?`<span class="rstreak flame mile" role="status" aria-label="${streakTxt}, a milestone">${FLAME}${s}<em>${wk?'weeks':'days'}</em></span>`:s>1?`<span class="rstreak flame" aria-label="${streakTxt}">${FLAME}${roll(s,rollId===h.id&&s-rollDir>1?s-rollDir:null)}</span>`:''}</div></li>`;
+    const P=pg.get(h),behind=P.done<P.pace,lab=wk?(period==='week'?'this week':'weeks'):'days';
+    let viz;
+    if(period==='week'){   // segments: one block per expected day this week, filling from the left
+      viz=`<span class="seg7" aria-hidden="true">${[...Array(Math.max(P.exp,1))].map((_,i)=>`<i class="${i<P.done?'y':''}" style="--i:${i}"></i>`).join('')}</span>`;
+    }else{                 // ring for the month
+      const r=11,C=2*Math.PI*r,f=P.exp?P.done/P.exp:0;
+      viz=`<svg class="ring ${behind?'behind':''}" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="${r}"/><circle class="rf" cx="15" cy="15" r="${r}" stroke-dasharray="${(C*f).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 15 15)"/></svg>`;
+    }
+    const right=`<div class="pw${period==='week'?' stack':''}" aria-label="${P.done} of ${P.exp} ${lab}${behind?', behind pace':', on track'}">${viz}<b>${P.done}<span>/${P.exp}</span></b></div>`;
+    return swipeItem(h,`<div class="row">${info}${right}</div>`,true,off);
+  };
+  if(isAll){
+    document.querySelectorAll('#pswitch button').forEach(b=>b.setAttribute('aria-checked',b.dataset.p===period));
+    // time left in the week (or month), today included; the bar shows how much of it has gone by
+    const len=period==='week'?7:new Date(t.getFullYear(),t.getMonth()+1,0).getDate(),left=period==='week'?daysLeft:len-t.getDate()+1;
+    $('#dline').hidden=false;$('#dline').classList.add('time');segThumb($('#pswitch'));$('#dline').classList.remove('today');$('#dhead').innerHTML='';
+    // a tiny calendar in the logo's squares: the week as 7 squares, the month as a mini month grid
+    const ti=period==='week'?7-daysLeft:t.getDate()-1,lead=period==='week'?0:(firstOfMonth(t).getDay()+6)%7;
+    $('#tmarks').className='tmarks '+period;
+    $('#tmarks').innerHTML='<i class="x"></i>'.repeat(lead)+[...Array(len)].map((_,i)=>`<i class="${i<ti?'g':i===ti?'n':''}"></i>`).join('');
+    // consistency so far: days you showed up (ticked anything) out of the days that have passed in this week/month;
+    // today only counts once you've ticked something, so it never reads like a deadline
+    const ticks=new Set(data.habits.flatMap(h=>h.done)),first=hs.reduce((a,h)=>h.created<a?h.created:a,'9999-12-31');
+    const p0=period==='week'?addDays(t,-((t.getDay()+6)%7)):firstOfMonth(t),from=key(p0)<first?parseKey(first):p0;
+    let got=0,all=0;
+    for(let d=new Date(from);d<t;d=addDays(d,1)){all++;if(ticks.has(key(d)))got++}
+    if(ticks.has(key(t))){all++;got++}
+    $('#progress').innerHTML=all?`<span class="su">Showed up</span><span><span id="sx">${got}</span> of ${all}<span class="sd"> ${all===1?'day':'days'}</span></span>`:(key(from)===key(t)&&key(p0)!==key(t)?'Day one':period==='week'?'New week':'New month');
+    list.innerHTML=hs.map(row).join('');const ht=hs.length?hintTxt():'';$('#wkly').innerHTML=ht?`<p class="hint2">${ht}</p>`:'';
+    if(vizIn){vizIn=false;playViz()}
+    return;
+  }
+  // Today: what's due today, then once-a-week habits that can be done any day this week.
+  // Both sections share one header: title on the left; on the right small squares + "1 of 3", or "Done" when finished.
+  const now=hs.filter(h=>h.freq!=='weekly'&&dueToday(h)),wk=hs.filter(h=>h.freq==='weekly');
+  $('#dline').hidden=true;
+  let cheer=false;
+  // once every habit in a section (Today, or This week) is ticked, the section folds away under its own header:
+  // the header row (squares, "Done", a small chevron) becomes the button that shows or hides the cards.
+  // At the moment you finish, the cards stay for the wave and shine, then the list closes like a drawer.
+  // Unticking inside an opened section changes nothing on screen except the tick and the count.
+  const allDaily=now.length&&now.every(doneNow),dch=allDaily&&justTicked&&now.some(h=>h.id===justTicked);
+  const allW=wk.length&&wk.every(doneNow),wch=allW&&justTicked&&wk.some(h=>h.id===justTicked);
+  if(!allDaily)clearTimeout(foldT.d);if(!allW)clearTimeout(foldT.w);
+  const fd=mileId?2600:1300;
+  if(dch||wch){asPlay=true;clearTimeout(asPlayT);asPlayT=setTimeout(()=>asPlay=false,fd+1500)}   // finishing a set earns the All set entrance, even later the same day
+  if(dch){todayOpen=true;clearTimeout(foldT.d);foldT.d=setTimeout(()=>foldSec('d'),fd)}
+  if(wch){weekOpen=true;clearTimeout(foldT.w);foldT.w=setTimeout(()=>foldSec('w'),fd)}
+  const CHEV='<svg class="fchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  const secHead=(title,items,k,open)=>{
+    const n=items.length,dn=items.filter(doneNow).length;
+    const j=justTicked&&items.find(h=>h.id===justTicked&&doneNow(h));   // a habit just ticked on: its square pops
+    const ch=n&&dn===n&&j;                                               // ...and if that finished the set, the whole row waves
+    if(ch)cheer=true;
+    const sq=`<span class="tmarks today${n>8?' many':''}${ch?' cheer':''}" aria-hidden="true">${items.map((_,i)=>`<i style="--i:${i}" class="${i<dn?'d':''}${j&&!ch&&i===dn-1?' pop':''}"></i>`).join('')}</span>`;
+    const was=rollId&&items.some(h=>h.id===rollId)?dn-rollDir:null;   // the count before this tap (not when it was "Done")
+    const t=!n?'<span class="nd">Nothing due</span>':dn===n?`<span class="ok${ch?' swap':''}">Done</span>`:`${roll(dn,was===n?null:was)} of ${n}`;
+    const inner=`<span class="stt">${title}</span><span class="wkr">${n?sq:''}<span>${t}</span>${n&&dn===n?CHEV:''}</span>`;
+    const lab=`aria-label="${title}: all ${n} done. ${open?'Hide':'Show'} habits"`;
+    if(!(n&&dn===n))return `<h2 class="sech">${inner}</h2>`;
+    if(open)return `<h2 class="sech"><button type="button" class="sechb" data-act="fold" data-k="${k}" aria-expanded="true" ${lab}>${inner}</button></h2>`;
+    // folded: the header becomes a soft glass block, with the names of what's tucked away under the title
+    return `<h2 class="sech gl${glassIn===k?' gin':''}"><button type="button" class="sechb" data-act="fold" data-k="${k}" aria-expanded="false" ${lab}><span class="gtop">${inner}</span><span class="gnm">${items.map(h=>esc(h.name)).join(', ')}</span></button></h2>`;
+  };
+  $('#dhead').innerHTML=secHead('Today',now,'d',todayOpen);
+  const wkHead=wk.length?secHead('Once this week',wk,'w',weekOpen):'';
+  foldHTML.d=allDaily?secHead('Today',now,'d',false):'';foldHTML.w=allW?secHead('Once this week',wk,'w',false):'';   // for measuring a fold before it happens
+  glassIn=null;
+  if(cheer){const m=$('#omark');m.classList.remove('cheer');void m.getBoundingClientRect();m.classList.add('cheer')}
+  list.classList.toggle('unfold',unfoldNow==='d');
+  const wkUn=unfoldNow==='w',un=unfoldNow;
+  unfoldNow=false;
+  list.innerHTML=allDaily&&!todayOpen?'':now.length?now.map(row).join(''):wk.length?'<li class="empty">Nothing due today. Enjoy the day.</li>':blank('Nothing due today','Enjoy the day. Your habits will be back here when they\'re due.');
+  $('#wkly').innerHTML=wk.length?`<section class="wkp">${wkHead}<ul class="list${wkUn?' unfold':''}">${allW&&!weekOpen?'':wk.map(row).join('')}</ul></section>`:'';
+  // everything done and folded: a calm "all set" scene fills the space below (this week as seven logo squares)
+  const allSet=now.length&&allDaily&&!todayOpen&&(!wk.length||(allW&&!weekOpen));
+  const as=$('#allset');
+  if(allSet){
+    const mon=monday(t),tk=key(t),ticks=new Set(data.habits.flatMap(h=>h.done));
+    // the scene plays its entrance once a day (the first time you finish everything); after that it's simply there
+    let fresh=false;if(!as.firstChild){try{fresh=asPlay||localStorage.getItem('habits.allset')!==tk;localStorage.setItem('habits.allset',tk)}catch(_){fresh=asPlay}asPlay=false}
+    const sq=[...Array(7)].map((_,i)=>{const d=addDays(mon,i),k=key(d);
+      return `<span class="asd${k===tk?' now':''}" style="--i:${i}"><i class="${k<tk&&ticks.has(k)?'y':k===tk?'y t':k>tk?'f':''}"></i><em>${'MTWTFSS'[i]}</em></span>`}).join('');
+    const tom=addDays(t,1),nt=hs.filter(h=>h.freq!=='weekly'&&key(tom)>=h.created&&scheduledAt(h,tom)).length;
+    const ad=fresh&&document.getElementById('splash')&&!matchMedia('(prefers-reduced-motion:reduce)').matches?' style="--ad:2.45s"':'';
+    as.innerHTML=`<div class="aset${fresh?' in':''}"${ad} role="status"><div class="awk" aria-hidden="true">${sq}</div><b>All set for today</b><span>${nt?`Tomorrow: ${nt} ${nt===1?'habit':'habits'}`:'Nothing due tomorrow'}</span></div>`;
+  }else as.innerHTML='';
+  // opening: the list grows from nothing to its full height (what's below moves down with it) while the cards fade in
+  if(un&&unSnap&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    const L=un==='d'?list:$('#wkly .list'),h=L.offsetHeight,its=[...L.querySelectorAll(':scope>li')];
+    const S=Math.max(0,Math.min(h,h-(secRef(un)-unSnap.ref)));   // start where the block ended, so nothing below jumps
+    glide(un,unSnap,460);
+    const H2=un==='d'?$('#dhead h2'):$('#wkly h2'),b=unSnap.blk;
+    if(H2&&b){const r=H2.getBoundingClientRect(),g=document.createElement('span');g.className='gghost';
+      g.style.cssText=`left:${b.left-r.left}px;top:${b.top-r.top}px;width:${b.width}px;height:${b.height}px`;
+      H2.classList.add('ghost-host');H2.append(g);
+      g.animate([{opacity:1,transform:'none'},{opacity:0,transform:'scale(.98)'}],{duration:320,easing:'ease-out',fill:'forwards'}).onfinish=()=>{g.remove();H2.classList.remove('ghost-host')}}
+    unSnap=null;
+    its.forEach(it=>{it.style.minHeight=it.offsetHeight+'px'});
+    L.style.alignContent='start';L.style.clipPath='inset(-24px -24px 0 -24px)';
+    L.animate([{height:S+'px'},{height:h+'px'}],{duration:460,easing:'cubic-bezier(.32,.72,0,1)'}).onfinish=()=>{L.style.clipPath='';L.style.alignContent='';its.forEach(it=>{it.style.minHeight=''})};
+  }
+}
+// a row that reveals End / Delete when swiped left (All habits and Ended)
+let asPlay=false,asPlayT=null,rollId=null,rollDir=0,glassIn=null,unSnap=null,mileId=null,swipedId=null,justTicked=null,vizIn=false,todayOpen=false,weekOpen=false,unfoldNow=false;const foldT={},foldHTML={};
+// fold a finished section ('d' = Today, 'w' = This week) like a drawer closing: the list shrinks to nothing
+// (so what's below rises with it) while the cards fade and lift slightly together. Nothing swaps, so nothing overlaps.
+// helpers for the fold: where the title and count sit, and the top of what comes after the section
+const secH=k=>k==='d'?$('#dhead'):$('#wkly .wkp');
+const secRef=k=>{if(k==='d'){const w=$('#wkly .wkp');return w?w.getBoundingClientRect().top:$('#list').getBoundingClientRect().bottom}const l=$('#wkly .list');return l?l.getBoundingClientRect().bottom:0};
+function snapSec(k){
+  const H=secH(k),q=sel=>{const e=H&&H.querySelector(sel);return e?e.getBoundingClientRect():null};
+  return {stt:q('.stt'),wkr:q('.wkr'),blk:q('.sech.gl .sechb'),ref:secRef(k)};
+}
+// the title and the count glide from where they were to where they are now (FLIP)
+function glide(k,o,dur){
+  const H=secH(k);if(!H)return;
+  [['.stt','stt'],['.wkr','wkr']].forEach(([sel,n])=>{const e=H.querySelector(sel),r=o[n];if(!e||!r)return;
+    const c=e.getBoundingClientRect(),dx=r.left-c.left,dy=r.top-c.top;
+    if(Math.abs(dx)+Math.abs(dy)>.5)e.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:dur,easing:'cubic-bezier(.32,.72,0,1)'})});
+}
+// fold a finished section ('d' = Today, 'w' = Once this week): first the list closes like a drawer (the cards keep their
+// size, fade and lift slightly), then the header turns into a soft glass block in place: the glass fades in around it,
+// the title and count glide into it, and the names of the tucked-away habits fade in under the title.
+// The drawer stops at exactly the height the block will need, so nothing below jumps (any leftover is smoothed out).
+function foldSec(k){
+  clearTimeout(foldT[k]);
+  if(k==='d')todayOpen=false;else weekOpen=false;
+  justTicked=null;
+  const L=k==='d'?$('#list'):$('#wkly .list');
+  const items=L?[...L.querySelectorAll(':scope>li')]:[];
+  if(page!=='today'||!items.length||matchMedia('(prefers-reduced-motion:reduce)').matches){render();return}
+  const hb=document.querySelector(`.sechb[data-k="${k}"]`);if(hb)hb.setAttribute('aria-expanded','false');   // the chevron turns at once
+  const D=440,h=L.offsetHeight;
+  // measure the glass block before it exists
+  let T=0;
+  if(foldHTML[k]){
+    const host=k==='d'?$('#dhead'):$('#wkly .wkp'),m=document.createElement('div');
+    m.style.cssText=`position:absolute;visibility:hidden;width:${host.clientWidth}px`;m.innerHTML=foldHTML[k];host.append(m);
+    const B=m.firstElementChild.offsetHeight;m.remove();
+    if(k==='d'){const Hd=$('#dhead').offsetHeight;T=Math.max(40,B)-Hd+($('#wkly .wkp')?8-28:0)}
+    else T=B-$('#wkly h2').offsetHeight;
+    T=Math.max(0,Math.round(T));
+  }
+  items.forEach(it=>{it.style.minHeight=it.offsetHeight+'px'});   // the cards keep their size; only the drawer closes over them
+  L.style.alignContent='start';L.style.clipPath='inset(-24px -24px 0 -24px)';   // clip the cards exactly at the drawer's bottom edge (the sides and top keep room for their soft shadow)
+  L.animate([{height:h+'px'},{height:T+'px'}],{duration:D,easing:'cubic-bezier(.32,.72,0,1)',fill:'forwards'});
+  items.forEach((it,i)=>it.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-10px) scale(.98)'}],{duration:240,delay:Math.min(items.length-1-i,4)*20,easing:'ease-in',fill:'forwards'}));
+  setTimeout(()=>{
+    const o=snapSec(k),wk0=k==='d'&&$('#wkly .wkp')?$('#wkly').getBoundingClientRect().top:null,as0=$('#allset').firstChild?$('#allset').getBoundingClientRect().top:null;
+    glassIn=k;render();L.getAnimations().forEach(a=>a.cancel());L.style.clipPath='';L.style.alignContent='';
+    glide(k,o,520);
+    const fix=(el,y0)=>{if(y0==null||!el.firstChild)return;const dy=y0-el.getBoundingClientRect().top;if(Math.abs(dy)>.5)el.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:300,easing:'cubic-bezier(.32,.72,0,1)'})};
+    fix($('#wkly'),wk0);fix($('#allset'),as0);
+  },D);
+}
+/* Week/Month switch: dots drop in one by one, rings sweep round, and the counts tick up */
+function playViz(){
+  const list=$('#list');list.classList.remove('vizin');void list.offsetWidth;list.classList.add('vizin');
+  list.querySelectorAll('.pw').forEach((p,r)=>{
+    p.style.setProperty('--r',r);
+    const b=p.querySelector('b'),n=b&&b.firstChild;if(!n||n.nodeType!==3)return;
+    const to=+n.nodeValue;if(!(to>0))return;
+    const t0=performance.now()+r*50,dur=520;n.nodeValue='0';
+    const step=now=>{const k=Math.min(1,Math.max(0,(now-t0)/dur));n.nodeValue=String(Math.round(to*(1-Math.pow(1-k,3))));if(k<1&&n.isConnected)requestAnimationFrame(step)};
+    requestAnimationFrame(step);
+  });
+  const dl=$('#dline'),sq=[...$('#tmarks').children];
+  sq.forEach((q,i)=>q.style.setProperty('--i',i));
+  dl.classList.remove('vizin');void dl.offsetWidth;dl.classList.add('vizin');
+  const sx=$('#sx');   // "Showed up N of M days": N counts up as the squares sweep in
+  if(sx&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const to=+sx.textContent,t0=performance.now(),dur=sq.length*(period==='week'?40:14)+300;
+    const step=now=>{const k=Math.min(1,(now-t0)/dur);sx.textContent=String(Math.round(to*(1-Math.pow(1-k,3))));if(k<1&&sx.isConnected)requestAnimationFrame(step)};
+    requestAnimationFrame(step)}
+  clearTimeout(playViz.t);playViz.t=setTimeout(()=>{list.classList.remove('vizin');dl.classList.remove('vizin')},1400);
+}   // justTicked: the habit whose tick should animate once
+// Week | Month: move the sliding thumb under the chosen option (no slide the very first time it's placed)
+function segThumb(el){
+  const a=el&&el.querySelector('[aria-checked=true]');if(!a||!a.offsetWidth)return;
+  el.style.setProperty('--tx',a.offsetLeft+'px');el.style.setProperty('--tw',a.offsetWidth+'px');
+  if(!el.classList.contains('ready'))requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('ready')));
+}
+addEventListener('resize',()=>segThumb($('#pswitch')));
+try{document.fonts.ready.then(()=>segThumb($('#pswitch')))}catch(_){}
+// the swipe hint shows until the first swipe
+const swipeLearned=()=>{try{return localStorage.getItem('habits.swiped')==='1'}catch(_){return false}};
+// first-use hints: each part goes away once you've done it (habits.calOpen, habits.peek, habits.addTip)
+const learned=k=>{try{return localStorage.getItem('habits.'+k)==='1'}catch(_){return false}};
+const learn=k=>{try{localStorage.setItem('habits.'+k,'1')}catch(_){}};
+// one centred legend line; each part goes once you've done it (opened a calendar, swiped, held a card to move it)
+const hintTxt=()=>[[!learned('calOpen'),'Tap','for past days'],[!swipeLearned(),'Swipe','to edit'],[!learned('held'),'Hold','to move']]
+  .filter(x=>x[0]).map(x=>`<span class="nw"><b>${x[1]}</b> ${x[2]}</span>`).join('<i> · </i>');
+// the peek: once, the first time All habits opens, before you've ever swiped
+function maybePeek(){
+  if(page!=='all'||swipeLearned()||learned('peek')||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  setTimeout(()=>{
+    if(page!=='all'||swipedId||document.body.classList.contains('reordering'))return;
+    const it=document.querySelector('#list .item:not(.ended)');if(!it)return;
+    learn('peek');it.classList.add('peek');
+    const stop=()=>{it.classList.remove('peek');document.removeEventListener('pointerdown',stop,true)};
+    document.addEventListener('pointerdown',stop,true);setTimeout(stop,1550);
+  },900);
+}
+function swipeItem(h,rowHtml,canEnd,off){
+  return `<li class="item ${off?'later':''} ${swipedId===h.id?'swiped':''} ${h.ended?'ended':''}" data-id="${esc(h.id)}"><div class="sw">
+    <div class="swa">${canEnd?'<button class="sa edit" type="button" data-act="edit"><span class="sai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-4-4L4 16v4"/><path d="M13.5 6.5l4 4"/></svg></span><span class="sal">Edit</span></button><button class="sa end" type="button" data-act="end"><span class="sai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></span><span class="sal">End</span></button>':''}<button class="sa del" type="button" data-act="del"><span class="sai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12"/><path d="M9 7V4h6v3"/></svg></span><span class="sal">Delete</span></button></div>
+    ${rowHtml}</div></li>`;
+}
+// a short bar with Undo after ending or deleting a habit
+let undoFn=null,undoT=null;
+// the third tab's name, used in notes that point to it
+const ME_TAB='You';
+// shown at the bottom of You (bump with CACHE in sw.js)
+const APP_VERSION='111';
+try{document.getElementById('mver').textContent='Version '+APP_VERSION}catch(_){}
+// the note's small icon: what happened (bin, flag, tick, person, mail, alert)
+const TICON={del:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>',end:'<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',user:'<circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20c.9-3.6 3.8-5.6 7.2-5.6s6.3 2 7.2 5.6"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/>',warn:'<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/>'};
+// it leaves by fading and sinking slightly, never just vanishing
+function hideToast(){const t=$('#toast');clearTimeout(undoT);undoFn=null;if(t.hidden||t.classList.contains('out'))return;t.classList.add('out');clearTimeout(t._o);t._o=setTimeout(()=>{t.hidden=true;t.classList.remove('out')},220)}
+function undoable(msg,fn,kind){
+  undoFn=fn;$('#tundo').hidden=!fn;
+  // "what happened · where" shows as two lines: the event, then a smaller grey line (e.g. "Moved to the You tab")
+  {const i=msg.lastIndexOf(' · '),m=$('#tmsg');m.classList.toggle('two',i>=0);$('#toast').classList.toggle('wide',i>=0);m.innerHTML=i<0?esc(msg):`<b>${esc(msg.slice(0,i))}</b><small>${esc(msg.slice(i+3))}</small>`}
+  $('#ticon').innerHTML=TICON[kind]||'';const t=$('#toast');clearTimeout(t._o);t.classList.remove('out');t.classList.toggle('note',!fn);t.hidden=true;void t.offsetWidth;t.hidden=false;
+  clearTimeout(undoT);undoT=setTimeout(hideToast,5000);
+}
+$('#tundo').onclick=()=>{if(undoFn){undoFn();undoFn=null;save()}hideToast()};
+function endHabit(h){
+  const t=today();
+  h.ended=doneNow(h)?key(t):key(h.freq==='weekly'?addDays(monday(t),-1):addDays(t,-1));
+}
+
+function render(){
+  queueMicrotask(()=>{justTicked=null;mileId=null;rollId=null;rollDir=0});
+  $('#date').textContent=today().toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'});
+  renderToday();
+  if(detId)renderCal();
+  if(!$('#me').hidden)renderMe();
+  if(!$('#endpg').hidden)renderEndPg();
+}
+
+/* ---------- events ---------- */
+document.querySelector('.tabbar').addEventListener('click',e=>{
+  const b=e.target.closest('[data-page]');if(!b)return;
+  const fromRecap=!$('#recap').hidden||!$('#me').hidden;if(!$('#recap').hidden)closeRecap();if(!$('#me').hidden)closeMe();
+  if(b.dataset.page===page){if(fromRecap){render();pageIn()}return}
+  page=b.dataset.page;
+  if(page==='all'&&$('#toast').classList.contains('note'))hideToast();
+  scrollTo({top:0});
+  swipedId=null;render();pageIn();maybePeek();
+});
+// pinned top: the hairline shows under whatever is the lowest pinned part (the title, or on All habits the control line)
+const hdr=document.querySelector('.app>header');
+const setStuck=()=>{const s=scrollY>4,dl=$('#dline'),pinDl=!dl.hidden&&dl.classList.contains('time');hdr.classList.toggle('stuck',s&&!pinDl);dl.classList.toggle('stuck',s&&pinDl)};
+window.addEventListener('scroll',setStuck,{passive:true});
+new ResizeObserver(()=>document.documentElement.style.setProperty('--hh',hdr.offsetHeight+'px')).observe(hdr);
+function pageIn(){setStuck();const a=document.querySelector('.app');a.classList.remove('pg-in');void a.offsetWidth;a.classList.add('pg-in')}
+$('#pswitch').addEventListener('click',e=>{
+  const b=e.target.closest('[data-p]');if(!b||b.dataset.p===period)return;
+  period=b.dataset.p;try{localStorage.setItem('habits.period',period)}catch(_){}
+  vizIn=true;
+  render();
+});
+function onRowClick(e){
+  // on Today the whole card ticks, its edges included
+  let b=e.target.closest('[data-act]');if(!b){const r=e.target.closest('.trow');if(r)b=r.querySelector('.chk')}
+  if(!b||b.disabled)return;
+  if(b.dataset.act==='fold'){const k=b.dataset.k,open=k==='d'?todayOpen:weekOpen;
+    if(open)foldSec(k);else{clearTimeout(foldT[k]);unSnap=snapSec(k);if(k==='d')todayOpen=true;else weekOpen=true;unfoldNow=k;justTicked=null;render()}return}
+  const h=find(b.closest('[data-id]').dataset.id);if(!h)return;
+  const act=b.dataset.act;
+  if(act==='toggle'){
+    h.freq==='weekly'?toggleWeek(h,monday(today())):toggleDay(h,key(today()));
+    justTicked=doneNow(h)?h.id:null;
+    rollId=h.id;rollDir=doneNow(h)?1:-1;
+    mileId=justTicked&&isMile(h,streak(h))?h.id:null;
+    haptic(8);
+    save();
+  }else if(act==='open'){openCal(h)}else if(act==='cprev'||act==='cnext'){
+    const n=act==='cprev'?-1:1;
+    if(calView()==='week'){const w=addDays(calWeek,7*n);if(w<=monday(today()))calWeek=w}
+    else{const m=new Date(calMonth.getFullYear(),calMonth.getMonth()+n,1);if(m<=firstOfMonth(today()))calMonth=m}
+    render();
+  }
+  else if(act==='day'){if(h.ended)return;toggleDay(h,b.dataset.k);save()}   // an ended habit's calendar is a record: read-only
+  else if(act==='del'){
+    const i=data.habits.indexOf(h);data.habits.splice(i,1);swipedId=null;save();
+    undoable(`“${h.name}” deleted`,()=>{data.habits.splice(Math.min(i,data.habits.length),0,h)},'del');
+  }
+  else if(act==='end'){const was=h.ended;endHabit(h);swipedId=null;save();
+    undoable(`“${h.name}” ended · Moved to the ${ME_TAB} tab`,()=>{if(was)h.ended=was;else delete h.ended},'end')}
+  else if(act==='edit'){const it=b.closest('.item');if(it)it.classList.remove('swiped');swipedId=null;openAdd(h)}
+}
+/* swipe left on an All-habits row to reveal End / Delete */
+{
+  let drag=null,suppress=false;
+  const closeSwipe=()=>{document.querySelectorAll('.item.swiped').forEach(i=>i.classList.remove('swiped'));swipedId=null};
+  document.addEventListener('pointerdown',e=>{
+    const r=e.target.closest('.sw .row');if(!r||e.button>0)return;
+    const it=r.closest('.item'),a=it.querySelector('.swa'),w=a.offsetWidth;
+    it.style.setProperty('--aw',w+'px');
+    drag={r,it,a,x:e.clientX,y:e.clientY,on:false,w,base:it.classList.contains('swiped')?w:0,dx:0};
+  });
+  document.addEventListener('pointermove',e=>{
+    if(ro){roMove(e);return}
+    if(!drag)return;
+    const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+    if(!drag.on){
+      if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){drag=null;return}
+      if(Math.abs(dx)<8)return;
+      drag.on=true;drag.it.classList.add('dragging');drag.a.style.transition='none';drag.pw=drag.it.querySelector('.pw');if(drag.pw)drag.pw.style.transition='none';
+    }
+    drag.dx=dx;
+    const shown=Math.min(drag.w+24,Math.max(0,drag.base-dx));   // how much of the buttons is showing
+    drag.a.style.transform=`translateX(${drag.w-shown}px)`;
+    if(drag.pw){const k=Math.min(1,shown/drag.w);drag.pw.style.transform=`translateX(${-84*k}px)`;drag.pw.style.opacity=String(1-k*k)}
+  });
+  const end=()=>{
+    clearTimeout(holdT);
+    if(ro){roDrop();drag=null;return}
+    if(!drag)return;
+    if(drag.on){
+      drag.it.classList.remove('dragging');
+      const open=drag.base-drag.dx>drag.w/2,id=drag.it.dataset.id;
+      drag.a.style.transition='';drag.a.style.transform='';
+      if(drag.pw){drag.pw.style.transition='';drag.pw.style.transform='';drag.pw.style.opacity=''}
+      document.querySelectorAll('.item.swiped').forEach(i=>{if(i!==drag.it)i.classList.remove('swiped')});
+      drag.it.classList.toggle('swiped',open);
+      swipedId=open?id:null;
+      if(open&&!swipeLearned()){try{localStorage.setItem('habits.swiped','1')}catch(_){}const p=document.querySelector('#wkly .hint2'),ht=hintTxt();if(p){if(ht)p.innerHTML=ht;else p.remove()}}
+      suppress=true;setTimeout(()=>suppress=false,0);
+    }
+    drag=null;
+  };
+  document.addEventListener('touchmove',e=>{if(ro||(drag&&drag.on))e.preventDefault()},{passive:false});
+  // ---- press and hold an active habit on All habits to lift it, then drag it up or down to change the order
+  // (Today follows the same order). The others slide aside to make room; letting go settles it into place.
+  let holdT=null,ro=null;
+  document.addEventListener('pointerdown',e=>{
+    clearTimeout(holdT);
+    const it=e.target.closest('#list .item');
+    if(page!=='all'||!it||e.button>0||swipedId||!e.target.closest('.sw .row'))return;
+    const x0=e.clientX,y0=e.clientY;
+    const cancel=ev=>{if(Math.hypot(ev.clientX-x0,ev.clientY-y0)>8)clearTimeout(holdT)};
+    document.addEventListener('pointermove',cancel);
+    holdT=setTimeout(()=>{document.removeEventListener('pointermove',cancel);roStart(it,y0)},380);
+    setTimeout(()=>document.removeEventListener('pointermove',cancel),400);
+  });
+  document.addEventListener('contextmenu',e=>{if(e.target.closest('#list .sw .row'))e.preventDefault()});
+  function roStart(it,y){
+    const items=[...$('#list').querySelectorAll(':scope>.item')];if(items.length<2)return;
+    drag=null;
+    const tops=items.map(i=>i.getBoundingClientRect().top+scrollY),hts=items.map(i=>i.offsetHeight);
+    ro={it,items,tops,hts,from:items.indexOf(it),to:items.indexOf(it),y0:y,sy0:scrollY,y,raf:0};
+    items.forEach(i=>{if(i!==it)i.style.transition='transform .22s cubic-bezier(.2,.8,.2,1)'});
+    it.classList.add('lift');document.body.classList.add('reordering');learn('held');
+    haptic(10);
+    const loop=()=>{if(!ro)return;   // near the pinned top or the tab bar, the page scrolls along with the card
+      const top=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hh'))||96)+70,bot=innerHeight-90;
+      const v=ro.y<top?-Math.min(14,(top-ro.y)/4):ro.y>bot?Math.min(14,(ro.y-bot)/4):0;
+      if(v){scrollBy(0,v);roPlace()}
+      ro.raf=requestAnimationFrame(loop)};
+    ro.raf=requestAnimationFrame(loop);
+  }
+  function roMove(e){ro.y=e.clientY;roPlace()}
+  function roPlace(){
+    const {it,items,tops,hts,from}=ro,dy=ro.y-ro.y0+scrollY-ro.sy0,gap=10;
+    it.style.transform=`translateY(${dy}px) scale(1.03)`;
+    const mid=tops[from]+dy+hts[from]/2;
+    let to=from;
+    for(let i=0;i<items.length;i++){const c=tops[i]+hts[i]/2;if(i<from&&mid<c){to=i;break}}
+    for(let i=items.length-1;i>from;i--){const c=tops[i]+hts[i]/2;if(mid>c){to=i;break}}
+    if(to!==ro.to)haptic(4);
+    ro.to=to;
+    const sh=hts[from]+gap;
+    items.forEach((i,k)=>{if(i===it)return;i.style.transform=from<to&&k>from&&k<=to?`translateY(${-sh}px)`:from>to&&k>=to&&k<from?`translateY(${sh}px)`:''});
+  }
+  function roDrop(){
+    const r=ro;ro=null;cancelAnimationFrame(r.raf);
+    const {it,items,tops,hts,from,to}=r,gap=10;
+    // where the card's slot ends up
+    let off=0;if(to>from)for(let k=from+1;k<=to;k++)off+=hts[k]+gap;else for(let k=to;k<from;k++)off-=hts[k]+gap;
+    const now=it.getBoundingClientRect().top+scrollY-tops[from];
+    it.style.transform=`translateY(${now}px)`;
+    it.animate([{transform:`translateY(${now}px) scale(1.03)`},{transform:`translateY(${off}px)`}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});
+    it.classList.remove('lift');it.classList.add('settle');
+    suppress=true;
+    setTimeout(()=>{
+      document.body.classList.remove('reordering');suppress=false;
+      if(to!==from){
+        const act=items.map(i=>i.dataset.id);act.splice(to,0,act.splice(from,1)[0]);
+        let k=0;const byId=new Map(data.habits.map(h=>[h.id,h]));
+        data.habits=data.habits.map(h=>h.ended?h:byId.get(act[k++]));
+        save();
+      }else render();
+    },230);
+  }
+  document.addEventListener('pointerup',end);
+  document.addEventListener('pointercancel',end);
+  document.addEventListener('click',e=>{
+    if(e.target.closest&&e.target.closest('#hap'))return;   // the haptic switch's own click
+    if(suppress){e.stopPropagation();e.preventDefault();suppress=false;return}
+    if(swipedId&&!e.target.closest('.item.swiped .swa')){e.stopPropagation();e.preventDefault();closeSwipe()}   // first tap anywhere just closes the open row
+  },true);
+}
+$('#list').addEventListener('click',onRowClick);
+$('#elist').addEventListener('click',onRowClick);
+$('#wkly').addEventListener('click',onRowClick);
+$('#dhead').addEventListener('click',onRowClick);
+document.addEventListener('touchstart',()=>{},{passive:true});
+/* ---------- a habit's calendar, in a light pop-up ---------- */
+let detId=null;
+const detBg=$('#detbg');
+// panels: slide up on Apple's sheet curve; on close they slide down and fade instead of vanishing,
+// and their tidy-up runs once they're gone
+function panelIn(bg){clearTimeout(bg._out);bg.classList.remove('closing');bg.hidden=false}
+function panelOut(bg,tidy){
+  if(bg.hidden)return;
+  clearTimeout(bg._out);
+  const a=document.activeElement;if(a&&bg.contains(a))a.blur();
+  bg.classList.add('closing');
+  bg._out=setTimeout(()=>{bg.classList.remove('closing');bg.hidden=true;if(tidy)tidy()},matchMedia('(prefers-reduced-motion:reduce)').matches?0:250);
+}
+function openCal(h){
+  detId=h.id;swipedId=null;learn('calOpen');
+  const ref=h.ended?parseKey(h.ended):today();calMonth=firstOfMonth(ref);calWeek=monday(ref);calForce=h.ended?'month':null;
+  panelIn(detBg);document.documentElement.style.overflow='hidden';
+  renderCal();
+}
+function closeCal(){detId=null;calForce=null;panelOut(detBg,()=>{$('#dcal').innerHTML=''});document.documentElement.style.overflow='';render()}
+function renderCal(){
+  const h=detId&&find(detId);if(!h){if(!detBg.hidden)closeCal();return}
+  $('#dttl').textContent=h.name;
+  const st=streak(h);$('#dmeta').innerHTML=[esc(schedText(h)),st>1&&!h.ended?flame(st,`${st}-${h.freq==='weekly'?'week':'day'} streak`):'',h.ended?`Ended ${fmtKey(h.ended)}`:''].filter(Boolean).join('<span class="dot">·</span>');
+  $('#dcal').innerHTML=`<div data-id="${esc(h.id)}">${calendar(h)}</div>`;
+}
+$('#dcal').addEventListener('click',onRowClick);
+$('#dclose').onclick=closeCal;
+detBg.addEventListener('click',e=>{if(e.target===detBg)closeCal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!detBg.hidden)closeCal()});
+
+const nameIn=$('#new-name');
+let pickDays=new Set();
+// two active habits can't share a name (capitals and extra spaces don't count); a name used by an ended habit is fine
+const normName=n=>n.trim().replace(/\s+/g,' ').toLowerCase();
+const dupOf=n=>{const k=normName(n);return k&&data.habits.find(h=>!h.ended&&h!==sheetEdit&&normName(h.name)===k)};
+const canAdd=()=>{
+  const d=dupOf(nameIn.value),el=$('#sdup');
+  el.hidden=!d;if(d)el.textContent=`You already have “${d.name}”.`;
+  $('#go').disabled=!nameIn.value.trim()||!!d||(freq==='days'&&!pickDays.size);
+};
+nameIn.addEventListener('input',canAdd);
+function setFreq(f){
+  freq=f;
+  document.querySelectorAll('.sheet .seg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===f));
+  $('#dpick').hidden=f!=='days';canAdd();
+}
+document.querySelectorAll('.sheet .seg button').forEach(b=>b.onclick=()=>setFreq(b.dataset.f));
+$('#dpick').addEventListener('click',e=>{
+  const b=e.target.closest('[data-dow]');if(!b)return;
+  const d=+b.dataset.dow;pickDays.has(d)?pickDays.delete(d):pickDays.add(d);
+  b.setAttribute('aria-pressed',pickDays.has(d));canAdd();
+});
+const addForm=$('#add'),addBtn=$('#addbtn');
+const sheetBg=$('#sheetbg');
+// keep the sheet above the on-screen keyboard
+// iPhone reports the keyboard opening as a resize or as a scroll of the visible area, so listen to both,
+// and check again while the keyboard slides in
+// Keyboard on iPhone. The panel's backdrop follows any scrolling iPhone does while you type (so nothing jumps),
+// and while you type in a panel its content is lifted by the keyboard's height: the real one when the phone reports it
+// (remembered for next time), otherwise the usual height for that screen size. One rule, so it never lifts twice.
+const iPhone=/iPhone|iPod/.test(navigator.userAgent);
+const fullH=innerHeight;   // the page's height without the keyboard
+let kbSeen=0;try{kbSeen=+localStorage.getItem('habits.kbh')||0}catch(_){}
+const kbGuess=()=>{const h=Math.max(screen.width,screen.height);return h>=900?346:h>=800?336:h>=736?271:260};
+const kb=()=>{
+  const v=window.visualViewport,r=document.documentElement.style;
+  r.setProperty('--vvt',v?Math.round(v.offsetTop)+'px':'0px');
+  const a=document.activeElement,typing=iPhone&&a&&a.matches('.sheet input:not([type=date])');
+  let pad=0;
+  if(typing&&innerHeight>fullH-120){   // the page itself didn't shrink for the keyboard
+    const real=v?Math.round(innerHeight-v.height):0;
+    if(real>150&&real!==kbSeen){kbSeen=real;try{localStorage.setItem('habits.kbh',String(real))}catch(_){}}
+    pad=real>150?real:(kbSeen||kbGuess());
+  }
+  r.setProperty('--kbp',pad+'px');
+};
+if(window.visualViewport){visualViewport.addEventListener('resize',kb);visualViewport.addEventListener('scroll',kb)}
+document.addEventListener('focusin',()=>[0,80,250,500].forEach(t=>setTimeout(kb,t)));
+document.addEventListener('focusout',()=>setTimeout(kb,200));
+let sheetEdit=null;   // the habit being edited, or null when adding
+function openAdd(h){
+  sheetEdit=h&&h.id?h:null;
+  panelIn(sheetBg);document.documentElement.style.overflow='hidden';addBtn.setAttribute('aria-expanded','true');
+  $('#sheett').textContent=sheetEdit?'Edit habit':'New habit';
+  $('#go').textContent=sheetEdit?'Save':'Add habit';
+  $('#snote').hidden=!sheetEdit;
+  pickDays=new Set(sheetEdit&&sheetEdit.freq==='days'?sheetEdit.days:[]);
+  document.querySelectorAll('#dpick button').forEach(b=>b.setAttribute('aria-pressed',pickDays.has(+b.dataset.dow)));
+  nameIn.value=sheetEdit?sheetEdit.name:'';setFreq(sheetEdit?sheetEdit.freq:'daily');
+  // the panel already lifts the field above the keyboard, so stop iPhone from also scrolling the screen to it
+  // (that scroll made Edit, opened from further down the list, jump up)
+  // a new habit starts with typing, so the keyboard comes straight up; Edit opens calmly (tap the name to rename)
+  if(!sheetEdit){nameIn.focus({preventScroll:true});kb()}
+}
+// in Edit the keyboard isn't up yet; a tap on the name would let iPhone scroll the screen as well as the panel lifting,
+// which pushed the panel far up. So the tap focuses the field itself, without the scroll, and puts the cursor at the end.
+nameIn.addEventListener('touchend',e=>{
+  if(document.activeElement===nameIn||sheetBg.hidden)return;
+  e.preventDefault();nameIn.focus({preventScroll:true});const n=nameIn.value.length;try{nameIn.setSelectionRange(n,n)}catch(_){}kb();
+},{passive:false});
+function closeAdd(){
+  sheetEdit=null;document.documentElement.style.overflow='';addBtn.setAttribute('aria-expanded','false');
+  panelOut(sheetBg,()=>{nameIn.value='';$('#go').disabled=true});
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheetBg.hidden)closeAdd()});
+sheetBg.addEventListener('click',e=>{if(e.target===sheetBg)closeAdd()});   // tap the faded area to cancel
+$('#scancel').onclick=closeAdd;
+addBtn.onclick=()=>openAdd();
+document.addEventListener('click',e=>{if(e.target.closest('.enew'))openAdd()});
+// the viewer can block form submits, so Add and Enter call this directly
+function addHabit(){
+  const name=nameIn.value.trim().replace(/\s+/g,' ');if(!name||dupOf(name))return;
+  if(freq==='days'&&!pickDays.size)return;
+  if(sheetEdit){saveEdit(sheetEdit,name);return}
+  const all7=freq==='days'&&pickDays.size===7;
+  data.habits.push({id:uid(),name,freq:all7?'daily':freq,...(freq==='days'&&!all7?{days:[...pickDays]}:{}),created:key(today()),done:[]});
+  pickDays=new Set();document.querySelectorAll('#dpick button').forEach(b=>b.setAttribute('aria-pressed','false'));
+  closeAdd();
+  save();
+  // once: a habit added outside Habits gets a quiet note on where to edit it and fix past days
+  if(page!=='all'&&!learned('addTip')){learn('addTip');setTimeout(()=>undoable('Added. Edit it or fix past days in Habits.',null,'ok'),450)}
+}
+function saveEdit(h,name){
+  const all7=freq==='days'&&pickDays.size===7,nf=all7?'daily':freq,nd=nf==='days'?[...pickDays].sort():null;
+  const changed=nf!==h.freq||(nf==='days'&&JSON.stringify(nd)!==JSON.stringify([...(h.days||[])].sort()));
+  const y=key(addDays(today(),-1)),past=h.past||[];
+  if(changed&&info(h).since<=y&&!(past.length&&past[past.length-1].until===y))   // keep how earlier days were counted
+    h.past=[...past,{until:y,freq:h.freq,...(h.freq==='days'?{days:[...h.days]}:{})}];
+  h.name=name;h.freq=nf;
+  if(nf==='days')h.days=nd;else delete h.days;
+  closeAdd();save();
+}
+addForm.addEventListener('submit',e=>{e.preventDefault();addHabit()});
+const keepKb=e=>{const b=e.target.closest('.seg button,.dpick button');if(b&&document.activeElement===nameIn)e.preventDefault()};
+addForm.addEventListener('pointerdown',keepKb);addForm.addEventListener('mousedown',keepKb);
+$('#go').onclick=addHabit;
+nameIn.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addHabit()}});
+
+
+/* ---------- Recap (Wrapped-style, kept lean) ---------- */
+const WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function stats(start,end){
+  const t=today();if(end>t)end=t;
+  const days=[];for(let d=new Date(start);d<=end;d=addDays(d,1))days.push(d);
+  const tk=key(t);
+  const per=data.habits.map(h=>{
+    let got=0,possible=0,run=0,best=0;
+    for(const d of days){
+      const k=key(d);
+      if(weeklyAt(h,k)){
+        if(d.getDay()!==1||!activeWeek(h,d))continue;
+        const y=weekDone(h,d);
+        if(!y&&addDays(d,6)>t)continue;           // this week still in progress
+        possible++;if(y){got++;best=Math.max(best,++run)}else run=0;
+      }else{
+        if(!due(h,k))continue;
+        const y=has(h,k);
+        if(!y&&k===tk)continue;                    // today not over yet
+        possible++;if(y){got++;best=Math.max(best,++run)}else run=0;
+      }
+    }
+    return {h,got,possible,rate:possible?got/possible:0,best};
+  }).filter(x=>x.possible);
+  const got=per.reduce((a,x)=>a+x.got,0),possible=per.reduce((a,x)=>a+x.possible,0);
+  return {per,got,possible,rate:possible?got/possible:0};
+}
+const pc=r=>Math.round(r*100)+'%';
+const unitOf=(x,n)=>x.h.freq==='weekly'?(n===1?'week':'weeks'):(n===1?'day':'days');
+const shortDate=k=>parseKey(k).toLocaleDateString(undefined,{month:'short',day:'numeric'});
+
+/* period picker: presets, or custom dates; the last choice is remembered */
+const RANGES=[['month','Month'],['year','Year'],['custom','Custom']];
+let rsel={p:'month'};
+function resolveRange(r){
+  const t=today(),y=monthStart.getFullYear(),m=monthStart.getMonth();
+  const day=d=>d.toLocaleDateString(undefined,{month:'short',day:'numeric',...(d.getFullYear()!==t.getFullYear()?{year:'numeric'}:{})});
+  if(r.p==='year')return {start:new Date(y,0,1),end:new Date(y,11,31),label:y+(y===t.getFullYear()?' so far':'')};
+  if(r.p==='custom'&&r.from&&r.to){const s=parseKey(r.from),e=parseKey(r.to),both=s.getFullYear()!==e.getFullYear(),f=d=>d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});return {start:s,end:e,label:both?`${f(s)} – ${f(e)}`:`${day(s)} – ${day(e)}`}}
+  const s=new Date(y,m,1),cur=y===t.getFullYear()&&m===t.getMonth();
+  return {start:s,end:new Date(y,m+1,0),label:s.toLocaleDateString(undefined,{month:'long',...(y!==t.getFullYear()?{year:'numeric'}:{})})+(cur?' so far':'')};
+}
+let recapImg=null;   // what the shared image shows (set by the cover)
+function buildRecap(){
+  const t=today(),R=resolveRange(rsel),{start,end,label}=R;
+  const S=stats(start,end),cards=[];
+  const who=myName(),whose=who?`${esc(who)}'s`:'Your';   // "Sam's December" when you've given a name
+  const card=(cls,html)=>cards.push(`<section class="card"><div class="${cls}">${`<button type="button" class="cshare" data-i="${cards.length}" aria-label="Share this card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14.5V3.6M8.4 7.1 12 3.5l3.6 3.6"/><path d="M8.9 9.9H7.6a2.1 2.1 0 0 0-2.1 2.1v6.9a2.1 2.1 0 0 0 2.1 2.1h8.8a2.1 2.1 0 0 0 2.1-2.1V12a2.1 2.1 0 0 0-2.1-2.1h-1.3"/></svg></button>`}<div class="cin">${html}</div></div></section>`);
+  shotCache.clear();
+  const tk=key(t);
+
+  if(!S.possible){
+    recapImg=null;
+    card('w cov',`<div class="mid">${rsel.p==='custom'?`${whose} recap`:`${whose} ${esc(label)}`}</div><div class="sub">${rsel.p==='custom'?esc(label)+' · ':''}Nothing to recap here yet. Pick another period above, or check in for a few days.</div>`);
+    return cards;
+  }
+  // Rank by a cautious estimate of the true rate (Wilson lower bound): a habit with very few days can't win on luck,
+  // and a habit with no check-ins can never be the top habit.
+  const sure=x=>{const n=x.possible,p=x.rate,z=1.28;return (p+z*z/(2*n)-z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n)))/(1+z*z/n)};
+  const rank=l=>l.filter(x=>x.got>0).sort((a,b)=>sure(b)-sure(a)||b.got-a.got)[0];
+  const enough=x=>x.possible>=(x.h.freq==='weekly'?2:3);   // needs a few days (or 2 weeks) of history to be the top habit
+  const top=rank(S.per.filter(enough))||rank(S.per)||null;
+  // compare with the previous month / year (not for custom dates)
+  let prev=null,prevName='';
+  if(rsel.p==='month'){const ps=new Date(start.getFullYear(),start.getMonth()-1,1);prev=stats(ps,new Date(start.getFullYear(),start.getMonth(),0));prevName=ps.toLocaleDateString(undefined,{month:'long'})}
+  if(rsel.p==='year'){prev=stats(new Date(start.getFullYear()-1,0,1),new Date(start.getFullYear()-1,11,31));prevName=String(start.getFullYear()-1)}
+  const vs=prev&&prev.possible?Math.round((S.rate-prev.rate)*100):null;
+  const vsLine=vs===null?'':vs>0?`Up ${vs} points on ${prevName} overall.`:vs<0?`Down ${-vs} points on ${prevName} overall.`:`Level with ${prevName} overall.`;
+  const habitTrend=x=>{
+    if(!prev)return '';
+    const q=prev.per.find(p=>p.h===x.h);
+    if(!q||q.possible<(x.h.freq==='weekly'?2:3))return '<span class="rt new">New</span>';
+    const d=x.rate-q.rate;return d>=.05?'<span class="rt up">↑</span>':d<=-.05?'<span class="rt down">↓</span>':'<span class="rt same">→</span>';
+  };
+
+  const isNow=start<=t&&end>=t;
+  // done vs expected over the whole period, the same way the main screen counts it
+  const T=new Map(S.per.map(x=>[x.h,tally(x.h,start,end,false)]));
+  const rows=[...S.per].sort((a,b)=>b.rate-a.rate||b.got-a.got);   // best first, judged on the days so far
+
+  // 1. Title card: the period (tap to change)
+  const n=S.per.length;
+  const custom=rsel.p==='custom';
+  const filled=Math.round(S.rate*6),title=custom?`${who?`${who}'s`:'Your'} recap · ${label}`:`${who?`${who}'s`:'Your'} ${label}`;
+  const subTxt=`of your check-ins done, across ${n} ${n===1?'habit':'habits'}`,vsTxt=vsLine?vsLine.replace(' overall','').replace(/\.$/,''):'';
+  recapImg={title,pct:pc(S.rate),filled,sub:subTxt,vs:vsTxt,file:`rhyite-${label.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}.png`};
+  card('w cov',`<div class="csq" aria-hidden="true">${[0,1,2,3,4,5].map(i=>`<i class="${i<filled?'f':''}" style="--i:${i}"></i>`).join('')}</div><div class="k">${custom?`${whose} recap · ${esc(label)}`:`${whose} ${esc(label)}`}</div><div class="big">${pc(S.rate)}</div><div class="sub">${esc(subTxt)}</div>${vsTxt?`<div class="vs cvs">${esc(vsTxt)}</div>`:''}`);
+
+  // 2. How you did: done vs expected for each habit, with a quiet comparison
+  const big='Every habit';
+  card('l',`<div class="k">How you did${prev?` · vs ${esc(prevName)}`:''}</div><div class="mid" style="font-size:30px">${esc(big)}</div>
+    <div class="all">${rows.map(x=>{const q=T.get(x.h),f=Math.round(q.done/q.exp*100),u=x.h.freq==='weekly'?(q.exp===1?'week':'weeks'):(q.exp===1?'day':'days');
+      return `<div class="ah"><div class="an"><b>${esc(x.h.name)}</b><span>${q.done}<small>/${q.exp}</small>${habitTrend(x)}</span></div><div class="abar">${f?`<i style="width:${Math.max(2,f)}%"></i>`:''}</div><div class="am">${u}${x.best>1?` · best streak ${x.best} ${unitOf(x,x.best)}`:''}${x.h.ended&&x.h.ended<=key(end)?` · ended ${esc(shortDate(x.h.ended))}`:''}</div></div>`}).join('')}</div>`);
+
+  // 3. Best and room to grow: the strongest habit (ties named together), the one with most room (only when it's really behind), the longest streak
+  const ls=S.per.filter(x=>x.h.freq!=='weekly').sort((a,b)=>b.best-a.best)[0]||[...S.per].sort((a,b)=>b.best-a.best)[0];
+  {
+    const lines=[];
+    if(top){
+      const ties=S.per.filter(x=>enough(x)&&x.got>0&&Math.round(x.rate*100)===Math.round(top.rate*100));
+      const tied=ties.length>1&&ties.includes(top)?ties:[top];
+      const names=tied.length>3?`${tied.length} habits`:tied.map(x=>x.h.name).join(', ').replace(/, ([^,]*)$/,' and $1');
+      lines.push(['Strongest',names,tied.length>1?`All at ${pc(top.rate)}`:`${pc(top.rate)} · ${top.got} of ${top.possible} ${unitOf(top,top.possible)}`]);
+    }
+    const room=S.per.filter(x=>!x.h.ended&&enough(x)&&x.rate<.7&&(!top||Math.round(x.rate*100)<Math.round(top.rate*100)))
+      .sort((a,b)=>a.rate-b.rate||b.possible-a.possible)[0];
+    if(room){
+      const q=prev&&prev.per.find(p=>p.h===room.h),down=q&&q.possible>=(room.h.freq==='weekly'?2:3)&&q.rate-room.rate>=.05;
+      lines.push(['Room to grow',room.h.name,`${room.got} of ${room.possible} ${unitOf(room,room.possible)}${down?` · down from ${pc(q.rate)}`:''}`]);
+    }
+    if(ls&&ls.best>1)lines.push(['Longest streak',`${ls.best} ${unitOf(ls,ls.best)}`,ls.h.name]);
+    if(lines.length)card('p',`<div class="k">Best and room to grow</div>${lines.map(([l,v,x])=>`<div class="hl"><small>${l}</small><b>${esc(v)}</b><span>${esc(x)}</span></div>`).join('')}`);
+  }
+
+  // 4a. Your week: how each weekday went (daily and specific-day habits) and one honest line
+  {
+    const last=end>t?t:end;
+    const wdDone=Array(7).fill(0),wdAll=Array(7).fill(0);
+    const span=Math.round((last-start)/864e5)+1;
+    for(let d=new Date(start);d<=last;d=addDays(d,1)){
+      const k=key(d),isT=k===tk;
+      for(const h of data.habits){
+        if(!due(h,k))continue;const y=has(h,k);if(isT&&!y)continue;
+        wdAll[d.getDay()]++;if(y)wdDone[d.getDay()]++;
+      }
+    }
+    const order=[1,2,3,4,5,6,0],r=wdAll.map((a,i)=>a>=2?wdDone[i]/a:null),ok=order.filter(i=>r[i]!==null);
+    let bars='',line='';
+    if(span>=14&&ok.length>=5){
+      const hi=ok.reduce((a,b)=>r[b]>r[a]?b:a),lo=ok.reduce((a,b)=>r[b]<r[a]?b:a);
+      line=r[hi]-r[lo]<.1?['Even all week','No day stands out']:[`Best on ${WD[hi]}s`,`Hardest on ${WD[lo]}s · ${pc(r[lo])} vs ${pc(r[hi])}`];
+      bars=`<div class="wkb">${order.map(i=>`<div class="${i===hi&&r[hi]-r[lo]>=.1?'hi':''}"><i style="height:${r[i]===null?0:Math.max(4,Math.round(r[i]*100))}%"></i><span>${'SMTWTFS'[i]}</span></div>`).join('')}</div>`;
+    }
+    if(bars)card('b',`<div class="k">Your week</div><div class="mid wkl">${esc(line[0])}</div><div class="sub wks">${esc(line[1])}</div>${bars}`);
+  }
+
+  // 4. Over time: by month for periods of 2+ months, by year past 18 months
+  const lastDay=end>t?t:end;
+  const months=[];for(let d=new Date(start.getFullYear(),start.getMonth(),1);d<=lastDay;d=new Date(d.getFullYear(),d.getMonth()+1,1))months.push(d);
+  if(months.length>1){
+    const byYear=months.length>18;
+    const buckets=byYear
+      ?[...new Set(months.map(d=>d.getFullYear()))].map(yy=>({name:String(yy),s:new Date(Math.max(start,new Date(yy,0,1))),e:new Date(Math.min(lastDay,new Date(yy,11,31)))}))
+      :months.map(d=>({name:d.toLocaleDateString(undefined,{month:'short',...(months[0].getFullYear()!==months[months.length-1].getFullYear()?{year:'2-digit'}:{})}),s:new Date(Math.max(start,d)),e:new Date(Math.min(lastDay,new Date(d.getFullYear(),d.getMonth()+1,0)))}));
+    const rows=buckets.map(b=>{const st=stats(b.s,b.e);return {...b,rate:st.possible?st.rate:null}});
+    while(rows.length&&rows[0].rate===null)rows.shift();   // skip months before you started
+    const scored=rows.filter(r=>r.rate!==null);
+    if(scored.length>1){
+      const best=scored.reduce((a,b)=>b.rate>a.rate?b:a);
+      card('b',`<div class="k">${byYear?'Year by year':'Month by month'}</div><div class="mid" style="font-size:30px">Best: ${esc(best.name)}</div>
+        <div class="mbs">${rows.map(r=>`<div class="mb ${r===best?'best':''} ${r.rate===null?'none':''}"><span>${esc(r.name)}</span><i style="width:${r.rate===null?0:Math.max(2,Math.round(r.rate*100))}%"></i><b>${r.rate===null?'–':pc(r.rate)}</b></div>`).join('')}</div>`);
+    }
+  }
+
+  // 5. Habits closed in this period, judged over their whole life
+  const closed=data.habits.filter(h=>h.ended&&h.ended>=key(start)&&h.ended<=key(end)&&h.ended>=info(h).since);
+  if(closed.length){
+    const rows=closed.map(h=>{
+      const e=endInfo(h);
+      return `<div class="cl"><b>${esc(h.name)}</b><div class="am">${esc(e.range)} · ${esc(e.len)}</div><div class="am">${e.tally?`${esc(e.tally)} ${h.freq==='weekly'?'weeks':'days'}`:'No check-ins'}</div></div>`;
+    }).join('');
+    card('p',`<div class="k">Ended in this period</div><div class="mid" style="font-size:30px">${closed.length===1?'One habit':closed.length+' habits'} wrapped up</div><div class="all">${rows}</div>`);
+  }
+
+  // 6. Wrap + share
+  card('w',`<div class="k">That's a wrap</div><div class="mid">${esc(label)}</div><div class="sub">${top?`Top habit: ${esc(top.h.name)} · ${pc(top.rate)}`:''}${ls.best>1?`${top?'<br>':''}Longest streak: ${ls.best} ${unitOf(ls,ls.best)} of ${esc(ls.h.name)}`:''}</div>`);
+  return cards;
+}
+let rIdx=0;
+const rc=$('#rcards');
+const CAL='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
+function drawControls(){
+  const t=today(),cur=firstOfMonth(t),sel=rsel.p,atEnd=sel==='year'?monthStart.getFullYear()>=t.getFullYear():monthStart>=cur;
+  const lab=sel==='year'?String(monthStart.getFullYear()):monthStart.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+  const full=k=>fmtKey(k);
+  let second;
+  if(sel==='custom'){
+    const n=Math.round((parseKey(rsel.to)-parseKey(rsel.from))/864e5)+1,sy=rsel.from.slice(0,4)===rsel.to.slice(0,4);
+    const a=parseKey(rsel.from).toLocaleDateString(undefined,sy?{month:'short',day:'numeric'}:{month:'short',day:'numeric',year:'numeric'});
+    second=`<button type="button" class="rrange" data-chip="range" aria-haspopup="dialog">${CAL}<b>${esc(a)} – ${esc(full(rsel.to))}</b><span>${n} ${n===1?'day':'days'}</span></button>`;
+  }else{
+    const R=resolveRange(rsel),e=R.end;
+    second=`<div class="rnav"><button type="button" data-shift="-1" aria-label="Earlier">‹</button><b>${esc(lab)}</b><button type="button" data-shift="1" aria-label="Later" ${atEnd?'disabled':''}>›</button></div>`;
+  }
+  $('#rper').innerHTML=`<div class="perlist" role="group" aria-label="Recap period">${RANGES.map(([id,name])=>`<button type="button" data-r="${id}" aria-pressed="${sel===id}">${name}</button>`).join('')}</div>`;
+  $('#rctl').innerHTML=second;
+}
+function drawRecap(){
+  const cards=buildRecap();
+  rc.innerHTML=cards.join('');
+  $('#rdots').innerHTML=cards.map(()=>'<i></i>').join('');
+  drawControls();
+  rc.scrollLeft=0;rIdx=0;syncRecap();
+  // a card with more than fits (usually "How you did") scrolls inside and fades at the bottom until you reach the end
+  requestAnimationFrame(()=>rc.querySelectorAll('.cin').forEach(d=>{
+    const fit=()=>{const over=d.scrollHeight>d.clientHeight+2;d.classList.toggle('long',over);d.classList.toggle('end',over&&d.scrollTop+d.clientHeight>=d.scrollHeight-4)};
+    fit();d.onscroll=fit;
+  }));
+}
+function openRecap(m){
+  rsel={p:'month'};monthStart=m||firstOfMonth(today());
+  drawRecap();
+  $('#recap').hidden=false;$('#recap').scrollTop=0;document.body.style.overflow='hidden';
+}
+function pickRange(r){rsel=r;drawRecap()}
+const rctl=$('#recap');   // the period switch (in the header) and the date row both live here
+rctl.addEventListener('click',e=>{
+  const sh=e.target.closest('[data-shift]');
+  if(sh&&!sh.disabled){const n=+sh.dataset.shift*(rsel.p==='year'?12:1);monthStart=new Date(monthStart.getFullYear(),monthStart.getMonth()+n,1);if(monthStart>firstOfMonth(today()))monthStart=firstOfMonth(today());drawRecap();return}
+  const b=e.target.closest('[data-r]');if(!b)return;
+  if(b.dataset.r==='custom'){
+    if(rsel.p!=='custom'){const t=today();rsel={p:'custom',from:key(addDays(t,-29)),to:key(t)}}   // default: the last 30 days
+    drawRecap();return}
+  pickRange({p:b.dataset.r});
+});
+rctl.addEventListener('click',e=>{
+  const c=e.target.closest('[data-chip]');if(!c)return;
+  openRange();
+});
+/* ---------- custom range: one calendar, tap a start then an end; presets for the usual ranges ---------- */
+let rg=null;   // {from,to}
+const rangeBg=$('#rangebg');
+function openRange(){
+  rg={from:rsel.from,to:rsel.to};
+  panelIn(rangeBg);document.documentElement.style.overflow='hidden';drawRange();
+}
+function closeRange(){if(rangeBg.hidden)return;rg=null;panelOut(rangeBg,()=>{$('#rgsum').innerHTML=''});document.documentElement.style.overflow=''}
+function drawRange(){
+  const tk=key(today());
+  if(!$('#rgfrom'))$('#rgsum').innerHTML=`<label><small>From</small><input type="date" id="rgfrom"></label><i aria-hidden="true">→</i><label><small>To</small><input type="date" id="rgto"></label>`;
+  const fi=$('#rgfrom'),ti=$('#rgto');
+  fi.max=ti.max=tk;
+  if(document.activeElement!==fi)fi.value=rg.from;
+  if(document.activeElement!==ti)ti.value=rg.to;
+  const days=Math.round((parseKey(rg.to)-parseKey(rg.from))/864e5)+1;
+  $('#rgapply').textContent=`Show ${days} ${days===1?'day':'days'}`;
+}
+rangeBg.addEventListener('click',e=>{
+  if(e.target===rangeBg||e.target.closest('#rgcancel')){closeRange();return}
+  if(e.target.closest('#rgapply')){rsel={p:'custom',from:rg.from,to:rg.to};closeRange();drawRecap()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!rangeBg.hidden){e.stopPropagation();closeRange()}},true);
+// a wheel-picked date: keep From ≤ To
+$('#rgsum').addEventListener('change',e=>{
+  if(!rg)return;const v=e.target.value,tk=key(today());
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(v)||v>tk){e.target.value=e.target.id==='rgfrom'?rg.from:(rg.to||'');drawRange();return}
+  if(e.target.id==='rgfrom'){rg.from=v;if(rg.to&&rg.to<v)rg.to=v}
+  else{rg.to=v;if(v<rg.from)rg.from=v}
+  drawRange();
+});
+function closeRecap(){$('#recap').hidden=true;closeRange();if($('#me').hidden)document.body.style.overflow=''}
+$('#rback').onclick=closeRecap;
+function syncRecap(){
+  const n=rc.children.length;
+  [...$('#rdots').children].forEach((d,i)=>d.classList.toggle('on',i<=rIdx));
+  const cur=rc.children[rIdx]&&rc.children[rIdx].firstElementChild,dk=!!cur&&['l','p','w'].some(c=>cur.classList.contains(c));
+  $('#rdots').classList.toggle('dk',dk);$('#rhint').classList.toggle('dk',dk);
+  let learned=false;try{learned=localStorage.getItem('habits.recapTap')==='1'}catch(_){}
+  if(rIdx>0&&!learned){learned=true;try{localStorage.setItem('habits.recapTap','1')}catch(_){}}
+  $('#rhint').innerHTML=`<span>${rIdx+1} of ${n}</span><span>${rIdx<n-1&&!learned?'Tap for next ›':''}</span>`;
+  clearTimeout(preT);preT=setTimeout(()=>{if(!$('#recap').hidden)cardFile(rIdx)},700);
+}
+const goCard=i=>{const c=rc.children[i];if(c)rc.scrollTo({left:c.offsetLeft-rc.offsetLeft,behavior:'smooth'})};
+rc.addEventListener('scroll',()=>{const i=Math.round(rc.scrollLeft/rc.clientWidth);if(i!==rIdx){rIdx=i;syncRecap()}},{passive:true});
+// tap the right part of a card for the next one, the left part to go back (like Stories); swiping works too
+rc.addEventListener('click',e=>{
+  if(e.target.closest('button,a,input'))return;
+  const r=rc.getBoundingClientRect();
+  goCard(e.clientX<r.left+r.width*.3?rIdx-1:rIdx+1);
+});
+document.addEventListener('keydown',e=>{
+  if($('#recap').hidden||e.target.matches('input'))return;
+  if(e.key==='Escape')closeRecap();
+  if(e.key==='ArrowRight')goCard(rIdx+1);
+  if(e.key==='ArrowLeft')goCard(rIdx-1);
+});
+// Each card can be shared as an image with a small Rhyite signature under it. On iPhone the share sheet must open
+// within about a second of the tap, so the image of the card you're looking at is prepared in the background.
+const shotCache=new Map();let preT=null;
+const loadShot=()=>window.modernScreenshot?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement('script');s.src='lib/modern-screenshot.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)});
+const slug=t=>String(t||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function drawSig(x,L,Y,s,col){   // the logo (three filled, three outlined) and "Rhyite", quiet
+  const g=Math.round(s*.24),rr=(X,y,w,r)=>{x.beginPath();x.moveTo(X+r,y);x.arcTo(X+w,y,X+w,y+w,r);x.arcTo(X+w,y+w,X,y+w,r);x.arcTo(X,y+w,X,y,r);x.arcTo(X,y,X+w,y,r);x.closePath()};
+  for(let i=0;i<6;i++){const X=L+(i%3)*(s+g),y=Y+Math.floor(i/3)*(s+g);rr(X+1.5,y+1.5,s-3,s*.27);if([1,2,3].includes(i)){x.fillStyle='#ff5a1f';x.fill()}else{x.lineWidth=Math.max(2,s*.11);x.strokeStyle='#ff5a1f';x.stroke()}}
+  x.globalAlpha=.6;x.fillStyle=col;x.font=`700 ${Math.round(s*1.45)}px -apple-system,BlinkMacSystemFont,system-ui,sans-serif`;x.textBaseline='middle';x.fillText('Rhyite',L+3*(s+g)+s*.55,Y+s+g/2);x.globalAlpha=1;
+}
+async function cardImage(sec,name){
+  await loadShot();
+  const node=sec.firstElementChild,cin=node.querySelector('.cin'),cs=getComputedStyle(node),cc=getComputedStyle(cin);
+  const pt=parseFloat(cc.paddingTop),pb=parseFloat(cc.paddingBottom),w=node.clientWidth;
+  const H=Math.max(node.clientHeight,cin.scrollHeight)-Math.max(0,pb-pt);   // the whole card, without the room kept for "2 of 6"
+  const sc=Math.max(2,1080/w);
+  const c=await modernScreenshot.domToCanvas(node,{width:w,height:H,scale:sc,backgroundColor:cs.backgroundColor,
+    filter:n=>!(n.classList&&n.classList.contains('cshare')),
+    onCloneNode:cl=>{cl.style.height=H+'px';cl.style.borderRadius='0';const ci=cl.querySelector('.cin');if(ci){ci.style.overflow='visible';ci.style.webkitMaskImage='none';ci.style.maskImage='none';ci.style.paddingBottom=pt+'px';ci.style.height=H+'px'}}});
+  const strip=Math.round(c.width*.12),o=document.createElement('canvas');o.width=c.width;o.height=c.height+strip;
+  const x=o.getContext('2d');x.fillStyle=cs.backgroundColor;x.fillRect(0,0,o.width,o.height);x.drawImage(c,0,0);
+  const s=Math.round(c.width*.024);drawSig(x,Math.round(24*sc),c.height+Math.round((strip-2*s)/2)-Math.round(strip*.12),s,cs.color);
+  return new Promise(res=>o.toBlob(b=>res(b?new File([b],name,{type:'image/png'}):null),'image/png'));
+}
+function cardFile(i){
+  if(!shotCache.has(i)){
+    const sec=rc.children[i],k=sec&&sec.querySelector('.k'),base=recapImg?recapImg.file.replace(/\.png$/,''):'rhyite-recap';
+    shotCache.set(i,(i===0&&recapImg?recapImage(recapImg):sec?cardImage(sec,`${base}-${slug(k&&k.textContent)||'card'}.png`):Promise.resolve(null)).catch(()=>null));
+  }
+  return shotCache.get(i);
+}
+function showShot(f){const u=URL.createObjectURL(f),im=$('#shimg');if(im._u)URL.revokeObjectURL(im._u);im._u=u;im.src=u;panelIn($('#shbg'))}
+$('#shclose').onclick=()=>panelOut($('#shbg'));
+$('#shbg').addEventListener('click',e=>{if(e.target===$('#shbg'))panelOut($('#shbg'))});
+rc.addEventListener('click',async e=>{
+  const ic=e.target.closest('.cshare');if(!ic)return;
+  ic.setAttribute('aria-busy','true');const t0=performance.now(),f=await cardFile(+ic.dataset.i);ic.removeAttribute('aria-busy');
+  if(!f){undoable('Couldn\'t make the image. Try again.',null,'warn');shotCache.delete(+ic.dataset.i);return}
+  const embedded=(()=>{try{return window.top!==window}catch(_){return true}})();
+  if(!embedded&&performance.now()-t0<800&&navigator.canShare&&navigator.canShare({files:[f]})){
+    try{await navigator.share({files:[f]});return}catch(err){if(err&&err.name==='AbortError')return}
+  }
+  showShot(f);   // no share sheet here (or it took too long): touch and hold to save or share
+});
+
+/* the shared recap image: 1080 × 1350, white, the six squares filled with your %, the % and the comparison,
+   and a small Rhyite logo with the name at the bottom */
+function recapImage(d){
+  return new Promise(res=>{
+    try{
+      const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+      const F='-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif',ink='#241e19',mute='#8a7f75',acc='#ff5a1f';
+      const rr=(X,Y,w,h,r)=>{x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()};
+      const sq=(X,Y,s,on,line)=>{rr(X,Y,s,s,s*.28);if(on){x.fillStyle=acc;x.fill()}else{x.lineWidth=line;x.strokeStyle='#ffc2a8';x.stroke()}};
+      x.fillStyle='#fff';x.fillRect(0,0,W,H);
+      const L=96,S=132,G=24;for(let i=0;i<6;i++)sq(L+(i%3)*(S+G)+3,250+Math.floor(i/3)*(S+G)+3,S-6,i<d.filled,6);
+      x.textBaseline='alphabetic';x.fillStyle=ink;
+      x.font=`600 46px ${F}`;x.globalAlpha=.8;x.fillText(d.title,L,760,W-2*L);x.globalAlpha=1;
+      x.font=`800 250px ${F}`;x.fillText(d.pct,L-8,990,W-2*L);
+      x.fillStyle=mute;x.font=`500 40px ${F}`;x.fillText(d.sub,L,1060,W-2*L);
+      if(d.vs){x.font=`600 40px ${F}`;x.fillText(d.vs,L,1118,W-2*L)}
+      drawSig(x,L,1214,26,ink);   // signature: small logo and the name, quiet
+      c.toBlob(b=>res(b?new File([b],d.file||'rhyite-recap.png',{type:'image/png'}):null),'image/png');
+    }catch(_){res(null)}
+  });
+}
+
+/* ---------- Me: profile, sign-in, backup ----------
+   Sign-in is a preview until Supabase is set up: any 6-digit code works, and 000000 shows the error state.
+   Later, swap these four methods for supabase.auth.signInWithOtp / verifyOtp / signOut and an account-delete call.
+   Sign-in uses a typed email code, not a magic link: on iPhone a link opens Safari, not the Home Screen app. */
+const Auth={
+  preview:true,
+  wait:ms=>new Promise(r=>setTimeout(r,ms)),
+  async sendCode(email){await this.wait(700)},
+  async verify(email,code){await this.wait(700);if(code==='000000')throw new Error('bad code');return {email,name:''}},
+  async signOut(){await this.wait(250)},
+  async deleteAccount(){await this.wait(250)}
+};
+const ME_KEY='habits.me';   // {email,name,since}
+let me=null;try{me=JSON.parse(localStorage.getItem(ME_KEY))}catch(_){}
+const saveMe=()=>{try{me?localStorage.setItem(ME_KEY,JSON.stringify(me)):localStorage.removeItem(ME_KEY)}catch(_){}};
+const firstName=()=>me&&(me.name||me.email.split('@')[0]);
+// your name is optional and can be set before signing in (kept in habits.name; signing in carries it over)
+const localName=()=>{try{return localStorage.getItem('habits.name')||''}catch(_){return ''}};
+const setLocalName=v=>{try{v?localStorage.setItem('habits.name',v):localStorage.removeItem('habits.name')}catch(_){}};
+const myName=()=>(me&&me.name)||localName();
+const okEmail=s=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s.trim());
+const lastExport=()=>{try{return +localStorage.getItem('habits.lastExport')||0}catch(_){return 0}};
+function ago(ts){
+  if(!ts)return '';
+  const d=Math.round((today()-new Date(new Date(ts).toDateString()))/864e5);
+  return d<=0?'today':d===1?'yesterday':d<30?`${d} days ago`:new Date(ts).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
+}
+// Ended habits page (from Me): most recently ended first, each with its rate while it was active
+// "Oct 2 – Dec 10" (years only where they aren't this year); length in the habit's own unit
+function endInfo(h){
+  const a=parseKey(info(h).since),b=parseKey(h.ended),y=today().getFullYear();
+  const f=(d,yr)=>d.toLocaleDateString(undefined,{month:'short',day:'numeric',...(yr?{year:'numeric'}:{})});
+  const range=`${f(a,a.getFullYear()!==b.getFullYear())} – ${f(b,b.getFullYear()!==y)}`;
+  const days=Math.round((b-a)/864e5)+1,wk=h.freq==='weekly',n=wk?Math.max(1,Math.ceil(days/7)):days;
+  const st=stats(a,b).per.find(x=>x.h===h);
+  return {range,len:`${n} ${wk?(n===1?'week':'weeks'):(n===1?'day':'days')}`,tally:st?`${st.got} of ${st.possible}`:''};
+}
+function renderEndPg(){
+  const hs=data.habits.filter(h=>h.ended).sort((a,b)=>a.ended<b.ended?1:-1);
+  if(!hs.length){closeEnded();return}
+  $('#elist').innerHTML=hs.map(h=>{
+    const e=endInfo(h);
+    return swipeItem(h,`<div class="row"><button class="info" type="button" data-act="open" aria-haspopup="dialog"><span class="name">${esc(h.name)}</span><span class="meta"><span class="nw">${e.range} ·</span> <span class="nw">${e.len}</span></span></button>${e.tally?`<span class="etal">${e.tally}</span>`:''}</div>`,false,false);
+  }).join('');
+}
+function openEnded(){swipedId=null;renderEndPg();$('#endpg').scrollTop=0;$('#endpg').hidden=false}
+function closeEnded(){$('#endpg').hidden=true;swipedId=null}
+$('#eback').onclick=closeEnded;
+function renderMe(){
+  $('#mdate').textContent=today().toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'});
+  const n=data.habits.length,checks=data.habits.reduce((a,h)=>a+h.done.length,0);
+  const since=n?data.habits.reduce((a,h)=>{const s=info(h).since;return s<a?s:a},'9999-12-31'):null;
+  $('#mline').textContent=n?`Since ${parseKey(since).toLocaleDateString(undefined,{month:'long',year:'numeric'})} · ${checks.toLocaleString()} check-in${checks===1?'':'s'}`:'No habits yet';
+  const row=(act,label,sub,cls='')=>`<button type="button" class="mrow ${cls}" data-me="${act}"><span class="two"><span>${label}</span>${sub?`<small>${sub}</small>`:''}</span></button>`;
+  const le=lastExport(),ne=data.habits.filter(h=>h.ended).length;
+  const ended=ne?`<div class="mgroup mend"><button type="button" class="mrow" data-me="ended"><span>Ended habits</span><small>${ne} ›</small></button></div>`:'';
+  const backup=`<h2 class="mh">Your data</h2><div class="mgroup">${row('export','Export backup',le?`Last backup ${ago(le)}`:'Saves a file you can keep anywhere')}${row('import','Import backup','Replaces the habits on this phone')}</div>`;
+  // this month so far (or last month, on the first day before anything is due), which opens the full recap
+  let rec='';
+  if(n){
+    const t=today();let m0=firstOfMonth(t),S=stats(m0,t),cur=true;
+    if(!S.possible){const p0=new Date(t.getFullYear(),t.getMonth()-1,1),P=stats(p0,new Date(t.getFullYear(),t.getMonth(),0));if(P.possible){S=P;m0=p0;cur=false}}
+    meMonth=m0;
+    const lbl=m0.toLocaleDateString(undefined,{month:'long'})+(cur?' so far':'');
+    // six of the logo's squares (three filled, like the logo) pop in and fill one by one, then drift very slowly
+    const SQ=[[22,16,40,1,0,13,-6,5,-6,3],[80,12,22,0,90,11,5,-4,8,-2],[70,50,30,1,180,15,-4,-6,4,-5],[18,70,24,0,270,12,6,4,-3,6],[122,32,16,1,360,14,-5,5,10,2],[124,76,20,0,450,10,4,-5,-8,3]];
+    const fl=`<span class="mfl" aria-hidden="true">${SQ.map(([r,t,z,f,d,du,dx,dy,r0,r1])=>`<b style="right:${r}px;top:${t}px;width:${z}px;height:${z}px;--t:${du}s;--dx:${dx}px;--dy:${dy}px;--r0:${r0}deg;--r1:${r1}deg"><i class="${f?'f':''}" style="--d:${d}ms"></i></b>`).join('')}</span>`;
+    rec=`<h2 class="mh">Your progress</h2><button type="button" class="mrec" data-me="recap" aria-label="Open your recap">${fl}<span class="mrl"><span class="mrt">Your recap</span><small>${S.possible?esc(lbl):'Fills in as the days go by'}</small></span><span class="mro">Open ›</span></button>`;
+  }
+  const fillBar=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{const i=$('#mbody .mrec .pbar2 i');if(i)i.style.width=i.dataset.w+'%'}));
+  if(!me){
+    // signed out: one slim row at the top (sign-in is optional; the full panel opens from it)
+    const nm=localName();
+    $('#mbody').innerHTML=`<div class="mgroup msign"><button type="button" class="mprof" data-me="name" aria-label="${nm?'Edit your name':'Add your name'}"><span class="mav${nm?'':' none'}" aria-hidden="true">${nm?esc(nm.slice(0,1)):'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20c.9-3.6 3.8-5.6 7.2-5.6s6.3 2 7.2 5.6"/></svg>'}</span><span class="mwho"><b class="${nm?'':'add'}">${nm?esc(nm):'Add your name'}</b></span>${nm?'<span class="medit">Edit</span>':''}</button><button type="button" class="mrow" data-me="signin"><span class="two"><span>Sign in to sync</span><small>Your habits, safe on any phone</small></span><span class="chv" aria-hidden="true">›</span></button></div>`+rec+ended+backup;
+    fillBar();return;
+  }
+  $('#mbody').innerHTML=`<button type="button" class="mprof" data-me="name" aria-label="Edit your name"><span class="mav" aria-hidden="true">${esc(firstName().slice(0,1))}</span><span class="mwho"><b>${esc(firstName())}</b><small>${esc(me.email)}</small><small class="msy">${Auth.preview?'Sync: this phone only':'Synced, up to date'}</small></span><span class="medit">Edit</span></button>
+    ${rec}${ended}${backup}
+    <h2 class="mh">Your account</h2><div class="mgroup">${row('signout','Sign out')}${row('delete','Delete account','','red')}</div>`;
+  fillBar();
+}
+let meMonth=null;
+function openMe(){
+  renderMe();$('#me').scrollTop=0;
+  $('#me').hidden=false;document.body.style.overflow='hidden';
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)[$('#mline'),...$('#mbody').children,$('.mfoot')].slice(0,14).forEach((el,i)=>el.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:520,delay:60+i*55,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}));
+  document.querySelectorAll('.tabbar button').forEach(b=>b.setAttribute('aria-pressed',b.id==='meopen'));
+}
+function closeMe(){closeEnded();$('#me').hidden=true;document.body.style.overflow='';closeSheet()}
+$('#meopen').onclick=()=>{if(!$('#recap').hidden)closeRecap();else if(!$('#endpg').hidden)closeEnded();else if($('#me').hidden)openMe()};
+
+/* the You panels: one bottom panel whose content changes with the step */
+const meBg=$('#mebg'),ms=$('#msheet');
+let flow=null,resendT=0;
+function openSheet(step,extra={}){flow={step,...extra};panelIn(meBg);document.documentElement.style.overflow='hidden';drawSheet()}
+function closeSheet(){if(meBg.hidden)return;flow=null;clearInterval(resendT);panelOut(meBg,()=>{ms.innerHTML=''});document.documentElement.style.overflow=''}
+function step(s,extra={}){Object.assign(flow,{step:s},extra);drawSheet()}
+const head=(t,btn='Cancel')=>`<div class="shead"><h2 id="mst">${t}</h2><button type="button" class="scancel" data-x="cancel">${btn}</button></div>`;
+function drawSheet(){
+  const f=flow;clearInterval(resendT);let focus=null;
+  if(f.step==='email'){
+    ms.innerHTML=`${head('Sign in to Rhyite')}<input type="email" id="memail" placeholder="you@example.com" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="send" aria-label="Email" value="${esc(f.email||'')}"><p class="snote">We'll email you a 6-digit code. No password needed.</p><button type="submit" class="go" id="mgo" disabled>Send code</button>`;
+    const i=$('#memail'),b=$('#mgo');i.oninput=()=>{b.disabled=!okEmail(i.value)};i.oninput();focus=i;
+  }
+  if(f.step==='code'){
+    ms.innerHTML=`${head('Check your email')}<p class="mtxt">Enter the code we sent to <b>${esc(f.email)}</b></p><input id="mcode" class="mcode" placeholder="······" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]*" maxlength="6" enterkeyhint="go" aria-label="6-digit code"><p class="merr" id="merr" role="alert" hidden>That code didn't work. Check it and try again.</p><div class="mlinks"><button type="button" data-x="resend" id="mresend"></button><button type="button" data-x="change">Change email</button></div><button type="submit" class="go" id="mgo" disabled>Continue</button>`;
+    const i=$('#mcode'),b=$('#mgo');
+    i.oninput=()=>{i.value=i.value.replace(/\D/g,'').slice(0,6);$('#merr').hidden=true;b.disabled=i.value.length<6;if(i.value.length===6&&!f.busy)verifyCode()};
+    const tick=()=>{const s=Math.ceil((f.resendAt-Date.now())/1000),r=$('#mresend');if(!r)return;r.disabled=s>0;r.textContent=s>0?`Resend in 0:${pad(s)}`:'Resend code';if(s<=0)clearInterval(resendT)};
+    tick();resendT=setInterval(tick,1000);focus=i;
+  }
+  if(f.step==='name'||f.step==='editname'){
+    const first=f.step==='name';
+    ms.innerHTML=`${head(first?'What should we call you?':'Your name',first?'Skip':'Cancel')}<input id="mname" placeholder="Your name" maxlength="40" autocomplete="given-name" enterkeyhint="done" aria-label="Your name" value="${esc(first?'':myName())}"><button type="submit" class="go" id="mgo">${first?'Done':'Save'}</button>`;
+    focus=$('#mname');
+  }
+  if(f.step==='signout'){
+    ms.innerHTML=`${head('Sign out?')}<p class="mtxt">${Auth.preview?'Your habits stay on this phone.':'Your habits are saved in your account. Sign in again to get them back.'}</p><button type="submit" class="go" id="mgo">Sign out</button>`;
+  }
+  if(f.step==='delete'){
+    ms.innerHTML=`${head('Delete account?')}<p class="mtxt">This removes your account and all your habits${Auth.preview?'':' from every device'}. Export a backup first if you might want them later.</p><button type="submit" class="go red" id="mgo">Delete account</button>`;
+  }
+  if(f.step==='import'){
+    const k=f.incoming.habits.length,when=f.incoming.exported?new Date(f.incoming.exported).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'';
+    ms.innerHTML=`${head('Replace your habits?')}<p class="mtxt">This backup has <b>${k} habit${k===1?'':'s'}</b>${when?` from ${esc(when)}`:''}. The ${data.habits.length} on this phone will be replaced.</p><button type="submit" class="go" id="mgo">Replace habits</button>`;
+  }
+  if(focus){focus.focus({preventScroll:true});kb()}
+}
+const busy=(on,label)=>{flow.busy=on;const b=$('#mgo');if(b){if(on){b.dataset.t=b.textContent;b.textContent=label}else if(b.dataset.t)b.textContent=b.dataset.t;b.disabled=on}};
+async function sendCode(){
+  const email=$('#memail').value.trim().toLowerCase();if(!okEmail(email)||flow.busy)return;
+  busy(true,'Sending…');
+  try{await Auth.sendCode(email);flow.busy=false;step('code',{email,resendAt:Date.now()+30000})}
+  catch(_){busy(false);undoable('Couldn\'t send the code. Check your connection.',null,'warn')}
+}
+async function verifyCode(){
+  const i=$('#mcode');if(!i||i.value.length<6||flow.busy)return;
+  busy(true,'Checking…');i.disabled=true;
+  try{
+    const u=await Auth.verify(flow.email,i.value);
+    me={email:u.email,name:u.name||localName(),since:Date.now()};saveMe();flow.busy=false;
+    if(me.name)finishSignIn();else step('name');
+  }catch(_){
+    busy(false);i.disabled=false;i.value='';$('#mgo').disabled=true;$('#merr').hidden=false;
+    i.classList.remove('bad');void i.offsetWidth;i.classList.add('bad');i.focus();
+  }
+}
+function finishSignIn(){closeSheet();renderMe();undoable(`Signed in as ${firstName()}`,null,'user')}
+ms.addEventListener('submit',async e=>{
+  e.preventDefault();const s=flow&&flow.step;
+  if(s==='email')sendCode();
+  if(s==='code')verifyCode();
+  if(s==='name'||s==='editname'){
+    const v=$('#mname').value.trim().replace(/\s+/g,' ');setLocalName(v);if(me){me.name=v;saveMe()}
+    if(s==='name')finishSignIn();else{closeSheet();renderMe()}
+  }
+  if(s==='signout'){busy(true,'Signing out…');await Auth.signOut();if(me.name)setLocalName(me.name);me=null;saveMe();closeSheet();renderMe();undoable('Signed out',null,'user')}
+  if(s==='delete'){
+    const prevMe=me,prevData=data;
+    busy(true,'Deleting…');await Auth.deleteAccount();
+    const prevName=localName();me=null;saveMe();setLocalName('');data={v:1,habits:[]};closeSheet();save();
+    undoable('Account deleted',()=>{me=prevMe;saveMe();setLocalName(prevName);data=prevData},'del');
+  }
+  if(s==='import'){
+    const prev=data;data={v:1,habits:flow.incoming.habits};closeSheet();save();
+    undoable('Backup imported',()=>{data=prev},'ok');
+  }
+});
+ms.addEventListener('click',async e=>{
+  const x=e.target.closest('[data-x]');if(!x||!flow)return;
+  if(x.dataset.x==='cancel'){if(flow.step==='name')finishSignIn();else closeSheet()}
+  if(x.dataset.x==='change')step('email');
+  if(x.dataset.x==='resend'&&!x.disabled){
+    x.disabled=true;x.textContent='Sending…';
+    try{await Auth.sendCode(flow.email);flow.resendAt=Date.now()+30000;drawSheet();undoable('New code sent',null,'mail')}catch(_){x.disabled=false;x.textContent='Resend code'}
+  }
+});
+meBg.addEventListener('click',e=>{if(e.target===meBg&&flow&&!flow.busy){if(flow.step==='name')finishSignIn();else closeSheet()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&flow&&!flow.busy)closeSheet()});
+
+$('#mbody').addEventListener('click',e=>{
+  const b=e.target.closest('[data-me]');if(!b)return;
+  const a=b.dataset.me;
+  if(a==='recap')openRecap(meMonth);
+  if(a==='ended')openEnded();
+  if(a==='signin')openSheet('email');
+  if(a==='name')openSheet('editname');
+  if(a==='signout')openSheet('signout');
+  if(a==='delete')openSheet('delete');
+  if(a==='export')exportBackup();
+  if(a==='import'){$('#mfile').value='';$('#mfile').click()}
+});
+
+/* backup: a plain JSON file. On iPhone this opens the share sheet, so it can go to Files, iCloud Drive, AirDrop or Mail. */
+async function exportBackup(){
+  const name=`rhyite-backup-${key(today())}.json`;
+  const json=JSON.stringify({app:'rhyite',exported:new Date().toISOString(),...data});
+  const file=new File([json],name,{type:'application/json'});
+  const embedded=(()=>{try{return window.top!==window}catch(_){return true}})();
+  let shared=false;
+  if(!embedded&&navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file]});shared=true}
+    catch(err){if(err&&err.name==='AbortError')return}
+  }
+  if(!shared){const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+  try{localStorage.setItem('habits.lastExport',String(Date.now()))}catch(_){}
+  renderMe();undoable('Backup exported',null,'ok');
+}
+const validHabit=h=>h&&typeof h.id==='string'&&typeof h.name==='string'&&['daily','days','weekly'].includes(h.freq)&&/^\d{4}-\d\d-\d\d$/.test(h.created)&&Array.isArray(h.done);
+$('#mfile').addEventListener('change',async()=>{
+  const f=$('#mfile').files[0];if(!f)return;
+  let incoming=null;
+  try{const d=JSON.parse(await f.text());if(d&&Array.isArray(d.habits)&&d.habits.every(validHabit))incoming=d}catch(_){}
+  if(!incoming){undoable('That file isn\'t a habits backup',null,'warn');return}
+  if(!data.habits.length){const prev=data;data={v:1,habits:incoming.habits};save();undoable('Backup imported',()=>{data=prev},'ok');return}
+  openSheet('import',{incoming});
+});
+
+setTimeout(()=>{const sp=document.getElementById('splash');if(sp)sp.remove()},2700);
+// the day's first look: Today's sections and cards rise in one after another, once a day (after the opening, or straight
+// away when the app comes back from the background on a new day). The opening itself still plays on every launch.
+const newDay=()=>{try{const dk=today().toDateString(),f=localStorage.getItem('habits.day')!==dk;localStorage.setItem('habits.day',dk);return f}catch(_){return false}};
+function riseIn(delay){
+  if(page!=='today'||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const els=[...document.querySelectorAll('#dhead,#list>li,#wkly h2,#wkly li,#allset>div')].slice(0,14);
+  els.forEach((el,i)=>el.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:520,delay:delay+i*55,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}));
+}
+/* refresh when the app comes back (e.g. next morning) */
+function rollOver(){page='today';todayOpen=weekOpen=false;scrollTo({top:0});if(!$('#recap').hidden)closeRecap();if(!$('#me').hidden)closeMe();render();riseIn(80)}
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)return;
+  if(newDay())rollOver();else render();
+});
+// and when the app is left open on screen past midnight, it notices within half a minute
+setInterval(()=>{if(!document.hidden&&newDay())rollOver()},30000);
+
+render();
+if(newDay())riseIn(2300);
+// TEMPORARY (remove before sharing): forget today's open and reload, so the opening, the card rise and the first-use hints play again
+document.getElementById('prevday').onclick=()=>{try{['day','allset','swiped','calOpen','held','peek','addTip'].forEach(k=>localStorage.removeItem('habits.'+k))}catch(_){}location.reload()};
+
+/* offline support when hosted */
+try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+}
+</script>
+</body>
+</html>
